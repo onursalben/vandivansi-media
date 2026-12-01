@@ -675,12 +675,18 @@ side.addEventListener("drop", e => { e.preventDefault(); side.classList.remove("
 
 $("ornekIndir").addEventListener("click", async () => {
   try {
-    const X = await xlsx(), m = mailli();
-    const ornek = [["Ayşe Yılmaz", "ayse@firma.com"], ["Mehmet Kaya", "mehmet@firma.com"], ["Zeynep Demir", "zeynep@firma.com"], ["Can Öztürk", "can@firma.com"], ["Elif Şahin", "elif@firma.com"]];
-    const aoa = m ? [["Ad Soyad", "E-posta"], ...ornek] : [["Ad Soyad"], ...ornek.map(r => [r[0]])];
-    const ws = X.utils.aoa_to_sheet(aoa); ws["!cols"] = [{ wch: 26 }, { wch: 30 }];
-    const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Katılımcılar");
-    X.writeFile(wb, m ? "cekilis-ornek-liste-eposta.xlsx" : "cekilis-ornek-liste.xlsx");
+    const EJ = await exceljs(), m = mailli();
+    const ornek = [["Ayşe Yılmaz", "ayse@firma.com"], ["Mehmet Kaya", "mehmet@firma.com"], ["Zeynep Demir", "zeynep@firma.com"], ["Can Öztürk", "can@firma.com"], ["Elif Şahin", "elif@firma.com"], ["Burak Çelik", "burak@firma.com"]];
+    const wb = new EJ.Workbook(); wb.creator = "Vandivansi Media";
+    const ws = wb.addWorksheet("Katılımcılar", { properties: { tabColor: { argb: XC.green } } });
+    ws.columns = m ? [{ width: 30 }, { width: 34 }] : [{ width: 34 }];
+    /* Başlık 1. satırda kalmalı: sayfa listeyi okurken ilk satırı başlık sayar */
+    const bas = ws.getRow(1);
+    (m ? ["Ad Soyad", "E-posta"] : ["Ad Soyad"]).forEach((h, i) => Object.assign(bas.getCell(i + 1), { value: h, font: { name: FONT, size: 12, bold: true, color: { argb: XC.white } }, fill: dolgu(XC.green), alignment: { vertical: "middle", horizontal: "left", indent: 1 }, border: cizgi(XC.green) }));
+    bas.height = 26;
+    ornek.forEach((r, i) => xlSatir(ws, 2 + i, m ? r : [r[0]], i % 2 ? XC.cream : XC.white));
+    ws.views = [{ state: "frozen", ySplit: 1 }];
+    xlIndir(await wb.xlsx.writeBuffer(), m ? "cekilis-ornek-liste-eposta.xlsx" : "cekilis-ornek-liste.xlsx");
   } catch { $("cekMsg").textContent = "Örnek dosya hazırlanamadı. İnternet bağlantını kontrol edip tekrar dene."; }
 });
 
@@ -753,36 +759,133 @@ const fx = (() => {
   };
 })();
 
+/* Renkli Excel (ExcelJS): gerektiğinde yüklenir */
+let ejsP = null;
+function exceljs() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return ejsP ??= new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "exceljs.min.js";
+    s.integrity = "sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz";
+    s.onload = () => ok(window.ExcelJS);
+    s.onerror = () => { ejsP = null; no(new Error("Excel aracı yüklenemedi")); };
+    document.head.append(s);
+  });
+}
+const MARKA = { mail: "vandivansimedia@gmail.com", site: "https://onursalben.github.io/vandivansi-media/", ig: "https://www.instagram.com/vandivansi/" };
+const XC = { red: "FFE63946", redD: "FFB8202D", ink: "FF2B1D3A", ink2: "FF5E5070", cream: "FFFFF8EE", white: "FFFFFFFF", line: "FFEEDFCB",
+  gold: "FFFFB703", goldSoft: "FFFFF4D6", green: "FF1F8A70", greenSoft: "FFE3F4EE", sky: "FF4EA8DE", pink: "FFFF7EA8", gray: "FFF1F3F7", errSoft: "FFFDE7E9", errInk: "FF8E1622" };
+const dolgu = c => ({ type: "pattern", pattern: "solid", fgColor: { argb: c } });
+const cizgi = c => { const s = { style: "thin", color: { argb: c } }; return { top: s, left: s, bottom: s, right: s }; };
+const FONT = "Calibri";
+
+function xlBant(ws, row, ncol) {
+  const renk = [XC.gold, XC.green, XC.sky, XC.pink, XC.red];
+  for (let c = 1; c <= ncol; c++) ws.getCell(row, c).fill = dolgu(renk[(c - 1) % renk.length]);
+  ws.getRow(row).height = 6;
+}
+function xlBaslik(ws, ncol, baslik, alt) {
+  ws.mergeCells(1, 1, 1, ncol);
+  Object.assign(ws.getCell(1, 1), { value: baslik, font: { name: FONT, size: 20, bold: true, color: { argb: XC.white } }, fill: dolgu(XC.red), alignment: { vertical: "middle", horizontal: "center" } });
+  ws.getRow(1).height = 42;
+  ws.mergeCells(2, 1, 2, ncol);
+  Object.assign(ws.getCell(2, 1), { value: alt, font: { name: FONT, size: 11, italic: true, color: { argb: XC.ink2 } }, fill: dolgu(XC.cream), alignment: { vertical: "middle", horizontal: "center", wrapText: true } });
+  ws.getRow(2).height = 24;
+  xlBant(ws, 3, ncol);
+}
+function xlTabloBasi(ws, row, basliklar) {
+  const r = ws.getRow(row);
+  basliklar.forEach((h, i) => Object.assign(r.getCell(i + 1), { value: h, font: { name: FONT, size: 12, bold: true, color: { argb: XC.white } }, fill: dolgu(XC.ink), alignment: { vertical: "middle", horizontal: "center", wrapText: true }, border: cizgi(XC.ink) }));
+  r.height = 28;
+}
+function xlSatir(ws, row, degerler, zemin, ozel = {}) {
+  const r = ws.getRow(row);
+  degerler.forEach((v, i) => {
+    const c = r.getCell(i + 1);
+    c.value = v;
+    c.font = { name: FONT, size: 12, color: { argb: XC.ink }, ...(ozel[i]?.font || {}) };
+    c.fill = dolgu(ozel[i]?.fill || zemin);
+    c.alignment = { vertical: "middle", horizontal: ozel[i]?.h || "left", indent: ozel[i]?.h ? 0 : 1 };
+    c.border = cizgi(XC.line);
+  });
+  r.height = 24;
+}
+function xlReklam(ws, row, ncol) {
+  xlBant(ws, row, ncol);
+  const satirlar = [
+    { v: "VANDİVANSİ MEDIA · Firmanıza özel dijital çözümler", f: { size: 15, bold: true, color: { argb: XC.ink } }, h: 30 },
+    { v: "Bu çekiliş aracı gibi firmanıza özel yazılımlar, web siteleri, QR menü ve sosyal medya yönetimi için bizimle iletişime geçebilirsiniz.", f: { size: 11, color: { argb: XC.ink } }, h: 36 },
+    { v: { text: `✉  ${MARKA.mail}`, hyperlink: `mailto:${MARKA.mail}` }, f: { size: 12, bold: true, underline: true, color: { argb: XC.redD } }, h: 22 },
+    { v: { text: "🌐  Web sitemiz: onursalben.github.io/vandivansi-media", hyperlink: MARKA.site }, f: { size: 12, bold: true, underline: true, color: { argb: XC.redD } }, h: 22 },
+    { v: { text: "📷  Instagram: @vandivansi", hyperlink: MARKA.ig }, f: { size: 12, bold: true, underline: true, color: { argb: XC.redD } }, h: 24 }
+  ];
+  satirlar.forEach((s, i) => {
+    const r = row + 1 + i;
+    ws.mergeCells(r, 1, r, ncol);
+    Object.assign(ws.getCell(r, 1), { value: s.v, font: { name: FONT, ...s.f }, fill: dolgu(XC.goldSoft), alignment: { vertical: "middle", horizontal: "center", wrapText: true } });
+    ws.getRow(r).height = s.h;
+  });
+  xlBant(ws, row + 1 + satirlar.length, ncol);
+}
+function xlIndir(buf, ad) {
+  const url = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: ad });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
 /* Excel kaydı */
 function tarihEtiket() { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; }
-async function excelKaydet() {
-  const X = await xlsx(), R = S.son, wb = X.utils.book_new(), d = new Date();
-  let ws;
+async function excelKitabi(R) {
+  const EJ = await exceljs(), wb = new EJ.Workbook();
+  wb.creator = "Vandivansi Media"; wb.created = new Date();
   const mailVar = R.liste.some(k => k.eposta);
+  const tarih = new Date().toLocaleString("tr-TR", { dateStyle: "long", timeStyle: "short" });
+  const tur = R.tur === "esli" ? (R.gizli ? "Eşli çekiliş · Gizli (mail ile)" : "Eşli çekiliş · Açık") : "Tekli çekiliş";
+  const alt = [R.firma, tur, `${R.liste.length} kişi`, tarih].filter(Boolean).join("   ·   ");
+  let ws, cols, son;
   if (R.tur === "esli") {
-    const bas = ["No", "Hediye alacak kişi", ...(mailVar ? ["E-postası"] : []), "Hediye alacağı kişi", ...(R.gizli ? ["Mail durumu"] : [])];
-    const satir = R.liste.map((k, i) => [i + 1, k.ad, ...(mailVar ? [k.eposta] : []), k.alici, ...(R.gizli ? [k.durum || "Gönderilmedi"] : [])]);
-    ws = X.utils.aoa_to_sheet([bas, ...satir]);
-    ws["!cols"] = [{ wch: 5 }, { wch: 26 }, ...(mailVar ? [{ wch: 30 }] : []), { wch: 26 }, ...(R.gizli ? [{ wch: 16 }] : [])];
-    X.utils.book_append_sheet(wb, ws, "Eşleşmeler");
+    cols = [{ h: "No", w: 7 }, { h: "Hediye alacak kişi", w: 28 }, ...(mailVar ? [{ h: "E-postası", w: 30 }] : []), { h: "", w: 6 }, { h: "Hediye alacağı kişi", w: 28 }, ...(R.gizli ? [{ h: "Mail durumu", w: 16 }] : [])];
+    ws = wb.addWorksheet("Eşleşmeler", { properties: { tabColor: { argb: XC.red } } });
+    ws.columns = cols.map(c => ({ width: c.w }));
+    xlBaslik(ws, cols.length, "🎁  Çekiliş Sonucu · Eşleşmeler", alt);
+    xlTabloBasi(ws, 4, cols.map(c => c.h));
+    const okCol = 2 + (mailVar ? 1 : 0);
+    R.liste.forEach((k, i) => {
+      const gitti = k.durum === "Gönderildi";
+      const v = [i + 1, k.ad, ...(mailVar ? [k.eposta] : []), "➜", k.alici, ...(R.gizli ? [k.durum || "Gönderilmedi"] : [])];
+      const ozel = { 0: { h: "center", font: { color: { argb: XC.ink2 }, bold: true } }, 1: { font: { bold: true } }, [okCol]: { h: "center", font: { bold: true, size: 14, color: { argb: XC.red } } }, [okCol + 1]: { font: { bold: true } } };
+      if (mailVar) ozel[2] = { font: { size: 11, color: { argb: XC.ink2 } } };
+      if (R.gizli) ozel[v.length - 1] = { h: "center", fill: gitti ? XC.greenSoft : XC.errSoft, font: { bold: true, color: { argb: gitti ? XC.green : XC.errInk } } };
+      xlSatir(ws, 5 + i, v, i % 2 ? XC.cream : XC.white, ozel);
+    });
+    son = 4 + R.liste.length;
   } else {
-    const satir = [...R.asil.map((k, i) => ["Asil", i + 1, k.ad, ...(mailVar ? [k.eposta] : [])]), ...R.yedek.map((k, i) => ["Yedek", i + 1, k.ad, ...(mailVar ? [k.eposta] : [])])];
-    ws = X.utils.aoa_to_sheet([["Sonuç", "Sıra", "Ad Soyad", ...(mailVar ? ["E-posta"] : [])], ...satir]);
-    ws["!cols"] = [{ wch: 8 }, { wch: 6 }, { wch: 28 }, { wch: 30 }];
-    X.utils.book_append_sheet(wb, ws, "Kazananlar");
+    cols = [{ h: "Sonuç", w: 14 }, { h: "Sıra", w: 8 }, { h: "Ad Soyad", w: 32 }, ...(mailVar ? [{ h: "E-posta", w: 32 }] : [])];
+    ws = wb.addWorksheet("Kazananlar", { properties: { tabColor: { argb: XC.gold } } });
+    ws.columns = cols.map(c => ({ width: c.w }));
+    xlBaslik(ws, cols.length, "🏆  Çekiliş Sonucu · Kazananlar", alt);
+    xlTabloBasi(ws, 4, cols.map(c => c.h));
+    const satirlar = [...R.asil.map((k, i) => ["🏆 Asil", i + 1, k, true]), ...R.yedek.map((k, i) => ["Yedek", i + 1, k, false])];
+    satirlar.forEach(([s, n, k, asil], i) => {
+      xlSatir(ws, 5 + i, [s, n, k.ad, ...(mailVar ? [k.eposta] : [])], asil ? XC.goldSoft : XC.gray, {
+        0: { h: "center", font: { bold: true, color: { argb: asil ? "FF9A6400" : XC.ink2 } } },
+        1: { h: "center", font: { bold: true } }, 2: { font: { bold: asil, size: asil ? 13 : 12 } },
+        ...(mailVar ? { 3: { font: { size: 11, color: { argb: XC.ink2 } } } } : {})
+      });
+    });
+    son = 4 + satirlar.length;
   }
-  const bilgi = X.utils.aoa_to_sheet([
-    ["Çekiliş kaydı"], [],
-    ["Tarih", d.toLocaleString("tr-TR")],
-    ["Tür", R.tur === "esli" ? (R.gizli ? "Eşli çekiliş · Gizli (mail ile)" : "Eşli çekiliş · Açık") : "Tekli çekiliş"],
-    ["Katılımcı sayısı", R.liste.length],
-    ...(R.tur === "tekli" ? [["Asil", R.asil.length], ["Yedek", R.yedek.length]] : []),
-    ...(R.firma ? [["Firma", R.firma]] : []),
-    [], ["Bu dosya Vandivansi Media Online Çekiliş aracıyla oluşturuldu."]
-  ]);
-  bilgi["!cols"] = [{ wch: 18 }, { wch: 44 }];
-  X.utils.book_append_sheet(wb, bilgi, "Bilgi");
-  X.writeFile(wb, `cekilis-sonucu_${tarihEtiket()}.xlsx`);
+  ws.views = [{ state: "frozen", ySplit: 4, showGridLines: false }];
+  ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: cols.length } };
+  ws.pageSetup = { paperSize: 9, orientation: "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } };
+  ws.headerFooter = { oddFooter: "&L&8Vandivansi Media · Online Çekiliş&R&8Sayfa &P / &N" };
+  xlReklam(ws, son + 2, cols.length);
+  return wb;
+}
+async function excelKaydet() {
+  const wb = await excelKitabi(S.son);
+  xlIndir(await wb.xlsx.writeBuffer(), `cekilis-sonucu_${tarihEtiket()}.xlsx`);
 }
 
 /* Mail gönderimi (hosting'deki PHP) */
