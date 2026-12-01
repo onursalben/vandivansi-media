@@ -1,6 +1,6 @@
 <?php
 /**
- * Vandivansi Media · Yılbaşı çekilişi mail gönderici
+ * Vandivansi Media · Online çekiliş mail gönderici
  *
  * GET  → {"hazir": true|false}  (sayfa, mail sisteminin açık olup olmadığını buradan anlar)
  * POST → eşleşmeleri alır, her katılımcıya kime hediye alacağını yazan maili gönderir.
@@ -114,8 +114,8 @@ if (!$kodDogru) {
 // Eşleşmeleri doğrula
 $liste = $veri['eslesmeler'] ?? null;
 $maks = (int) ($ayar['maks_kisi'] ?? 500);
-if (!is_array($liste) || count($liste) < 3 || count($liste) > $maks) {
-    cevap(400, ['hata' => "Liste 3 ile $maks kişi arasında olmalı."]);
+if (!is_array($liste) || count($liste) < 4 || count($liste) > $maks || count($liste) % 2 !== 0) {
+    cevap(400, ['hata' => "Liste 4 ile $maks kişi arasında ve çift sayıda olmalı."]);
 }
 $firma = temiz($veri['firma'] ?? '', 60);
 $not = temiz($veri['not'] ?? '', 200);
@@ -156,7 +156,7 @@ foreach ($kisiler as $k) {
 $gonderen = $ayar['gonderen'];
 $gonderenAd = temiz($ayar['gonderen_ad'] ?? 'Vandivansi Media Kurumsal', 60);
 $site = (string) ($ayar['site'] ?? '');
-$cekilisAdi = $firma !== '' ? "$firma yılbaşı çekilişi" : 'Yılbaşı çekilişi';
+$cekilisAdi = $firma !== '' ? "$firma çekilişi" : 'Hediyeleşme çekilişi';
 
 function mailHtml(array $k, string $cekilisAdi, string $not, string $site): string
 {
@@ -187,7 +187,7 @@ function mailHtml(array $k, string $cekilisAdi, string $not, string $site): stri
 </td></tr>
 $notHtml
 <tr><td style="padding:0 32px 32px;font-size:15px;line-height:1.6;color:#5E5070">
-  Bu bir sır 🤫 Sana kimin hediye alacağını sen de bilmiyorsun. Sürprizi bozmamak için kimseye söyleme.<br><br>Mutlu yıllar! 🎄
+  Bu bir sır 🤫 Sana kimin hediye alacağını sen de bilmiyorsun. Sürprizi bozmamak için kimseye söyleme.<br><br>İyi eğlenceler! 🎉
 </td></tr>
 <tr><td style="background:#FFF1DC;padding:16px 32px;font-size:12px;line-height:1.5;color:#9A8A7A">
   Bu mail, çekilişi başlatan yetkilinin isteğiyle otomatik gönderildi. Lütfen cevaplamayın.<br>Vandivansi Media$siteHtml

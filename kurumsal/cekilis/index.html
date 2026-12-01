@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yılbaşı Çekilişi · Vandivansi Media Kurumsal</title>
-<meta name="description" content="Ekibiniz için ücretsiz online yılbaşı çekilişi. Excel listenizi yükleyin; eşli hediyeleşme çekilişi ya da asil ve yedekli kazanan çekilişi tek tıkla yapılsın.">
+<title>Online Çekiliş · Vandivansi Media Kurumsal</title>
+<meta name="description" content="Ekibiniz, okulunuz ya da etkinliğiniz için ücretsiz online çekiliş. İsimleri elle ekleyin ya da Excel yükleyin; eşli hediyeleşme ya da asil ve yedekli kazanan çekilişi tek tıkla yapılsın.">
 <link rel="canonical" href="https://onursalben.github.io/vandivansi-media/kurumsal/cekilis/">
 <meta name="theme-color" content="#E63946">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Vandivansi Media">
-<meta property="og:title" content="Yılbaşı Çekilişi · Vandivansi Media Kurumsal">
-<meta property="og:description" content="Ekibiniz için ücretsiz online yılbaşı çekilişi. Eşli hediyeleşme ya da asil ve yedekli kazanan çekilişi.">
+<meta property="og:title" content="Online Çekiliş · Vandivansi Media Kurumsal">
+<meta property="og:description" content="Ücretsiz online çekiliş: eşli hediyeleşme ya da asil ve yedekli kazanan çekilişi.">
 <meta property="og:url" content="https://onursalben.github.io/vandivansi-media/kurumsal/cekilis/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23E63946%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2228%22%20width%3D%2236%22%20height%3D%2224%22%20rx%3D%223%22%20fill%3D%22%23FFF8EE%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2220%22%20width%3D%2242%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23FFB703%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%2220%22%20width%3D%226%22%20height%3D%2232%22%20fill%3D%22%23E63946%22%2F%3E%3C%2Fsvg%3E">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* Neşeli ama düzenli: krem zemin, kırmızı ana renk, altın ve yeşil yardımcı. Tek açık tema. */
+/* Neşeli ama düzenli: krem zemin, kırmızı ana renk, altın ve yeşil yardımcı. Üstte ince ayar şeridi, ortada düğme, sağda katılımcılar. */
 :root {
   --bg: #FFF8EE;
   --card: #FFFFFF;
@@ -34,7 +34,6 @@
   --gold-d: #9A6400;
   --green: #1F8A70;
   --green-soft: #E3F4EE;
-  --pink: #FF7EA8;
   --sky: #4EA8DE;
   --warn-bg: #FFF4D6;
   --err-bg: #FDE7E9;
@@ -55,11 +54,11 @@ body {
   background-size: 420px 420px;
   color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
 }
-.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.15; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; text-wrap: balance; line-height: 1.15; }
 p { margin: 0; }
 a { color: inherit; }
-button, input, textarea { font: inherit; color: inherit; }
+button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 50; }
@@ -70,128 +69,75 @@ button { cursor: pointer; }
 .top { background: var(--ink); color: #FFF8EE; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand .m { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: var(--display); font-weight: 600; }
-.brand b { font-family: var(--display); letter-spacing: 0.14em; font-size: 14px; font-weight: 600; }
+.brand .m { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: var(--display); font-weight: 700; }
+.brand b { font-family: var(--display); letter-spacing: 0.14em; font-size: 14px; font-weight: 700; }
 .brand small { font-size: 10px; letter-spacing: 0.4em; color: var(--gold); margin-left: 4px; }
 .crumb { font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .crumb a { text-decoration: none; opacity: 0.85; }
 .crumb a:hover { opacity: 1; text-decoration: underline; }
 .crumb span[aria-current] { color: var(--gold); font-weight: 700; }
-
 .bunting { display: block; width: 100%; height: 34px; }
 
 /* Giriş */
-.intro { text-align: center; padding-block: 24px 32px; }
-.kicker { display: inline-block; font-weight: 800; font-size: 13px; color: var(--red-d); background: #FFE3E5; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-.intro h1 { font-size: clamp(40px, 7vw, 64px); color: var(--ink); }
+.intro { text-align: center; padding-block: 8px 20px; }
+.kicker { display: inline-block; font-weight: 800; font-size: 13px; color: var(--red-d); background: #FFE3E5; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+.intro h1 { font-size: clamp(36px, 6vw, 56px); }
 .intro h1 .y { color: var(--red); }
-.lead { font-size: 18px; color: var(--ink-2); max-width: 34em; margin: 12px auto 0; }
+.lead { font-size: 17px; color: var(--ink-2); max-width: 36em; margin: 6px auto 0; }
 
-/* Ayar paneli */
-.panel { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: 0 6px 0 var(--line); }
-.panel + .panel { margin-top: 20px; }
-.step-h { display: flex; align-items: center; gap: 12px; font-size: 22px; margin-bottom: 16px; }
-.num { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 17px; flex: none; }
-.sub-h { font-size: 17px; margin: 24px 0 12px; display: flex; align-items: center; gap: 8px; }
+/* İnce ayar şeridi */
+.bar { position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 12px 16px; box-shadow: 0 4px 0 var(--line); }
+.bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.grp-l { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+.sep { width: 2px; align-self: stretch; background: var(--line); border-radius: 2px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--cream); border-radius: 999px; }
+.pill { display: inline-flex; align-items: center; gap: 2px; border-radius: 999px; padding-right: 4px; transition: background-color 160ms var(--ease); }
+.pill input { position: absolute; opacity: 0; pointer-events: none; }
+.pill label { display: inline-flex; align-items: center; gap: 6px; padding: 7px 6px 7px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.pill label svg { width: 18px; height: 18px; flex: none; }
+.pill:has(input:checked) { background: var(--red); color: #fff; }
+.pill:has(input:focus-visible) { outline: 3px solid var(--sky); outline-offset: 1px; }
+.pill:has(input:disabled) label { opacity: 0.55; cursor: not-allowed; }
+.pill:not(:has(input:checked)):hover { background: #FFE6BF; }
+.badge { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--warn-bg); color: var(--gold-d); }
 
-.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.opt { position: relative; }
-.opt label { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 16px 48px 16px 16px; border: 2px solid var(--line); border-radius: 16px; background: #FFFDF9; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), transform 160ms var(--ease); }
-.opt label:hover { border-color: #E5C9A6; }
-.opt input { position: absolute; opacity: 0; pointer-events: none; }
-.opt input:checked + label { border-color: var(--red); background: #FFF1F2; }
-.opt input:focus-visible + label { outline: 3px solid var(--sky); outline-offset: 2px; }
-.opt input:disabled + label { cursor: not-allowed; opacity: 0.6; }
-.opt .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
-.opt .ic svg { width: 24px; height: 24px; }
-.opt b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.25; }
-.opt small { display: block; font-size: 14px; color: var(--ink-2); line-height: 1.45; margin-top: 4px; }
-.opt .tick { position: absolute; right: 48px; top: 14px; }
-.badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--warn-bg); color: var(--gold-d); margin-top: 8px; }
-
-/* Yardım baloncuğu */
-.help { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 14px; color: var(--ink-2); display: grid; place-items: center; padding: 0; z-index: 2; }
-.help.inl { position: relative; right: auto; top: auto; }
-.help:hover, .help[aria-expanded="true"] { border-color: var(--sky); color: var(--ink); }
-.tipwrap { position: relative; display: inline-flex; }
-.tip { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; width: min(300px, calc(100vw - 48px)); background: var(--ink); color: #FFF8EE; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 12px 14px; border-radius: 12px; box-shadow: 0 10px 24px rgba(43,29,58,0.25); display: none; }
-.opt > .tip { top: 46px; right: 8px; }
-.tipwrap .tip { left: 0; right: auto; }
+/* Yardım baloncuğu: şeridin altında açılır */
+.help { width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; background: transparent; font-weight: 800; font-size: 12px; display: grid; place-items: center; padding: 0; opacity: 0.6; flex: none; }
+.help:hover, .help[aria-expanded="true"] { opacity: 1; }
+.tip { position: absolute; z-index: 20; top: calc(100% + 8px); left: 16px; width: min(420px, calc(100% - 32px)); background: var(--ink); color: #FFF8EE; font-size: 14px; font-weight: 600; line-height: 1.5; padding: 12px 14px; border-radius: 12px; box-shadow: 0 10px 24px rgba(43,29,58,0.25); display: none; }
 .help:hover + .tip, .help:focus-visible + .tip, .help[aria-expanded="true"] + .tip { display: block; }
 
-/* Alanlar */
-.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 16px; }
-.field { display: grid; gap: 6px; min-width: 0; }
-.field.full { grid-column: 1 / -1; }
-.field > span { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-.field > span em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: 13px; }
-.field input[type="text"], .field input[type="password"], textarea { width: 100%; min-width: 0; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; font-size: 16px; }
-.field input:focus, textarea:focus { border-color: var(--sky); outline: none; }
-.stepper { display: inline-flex; align-items: center; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; width: max-content; }
-.stepper button { width: 48px; height: 48px; border: 0; background: var(--cream); font-size: 24px; font-weight: 800; line-height: 1; }
+.stepper { display: inline-flex; align-items: center; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.stepper button { width: 36px; height: 36px; border: 0; background: var(--cream); font-size: 20px; font-weight: 800; line-height: 1; }
 .stepper button:hover { background: #FFE6BF; }
-.stepper input { width: 72px; height: 48px; border: 0; text-align: center; font-family: var(--display); font-size: 22px; font-weight: 600; -moz-appearance: textfield; appearance: textfield; }
+.stepper input { width: 48px; height: 36px; border: 0; text-align: center; font-family: var(--display); font-size: 18px; font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper input:focus { outline: none; background: #F2F9FE; }
-.note { font-size: 14px; color: var(--ink-2); margin-top: 12px; }
+.num-l { font-weight: 700; font-size: 15px; }
+.nunit { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 
-/* Excel örneği */
-.list-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
-.xl { margin: 0; border: 2px solid #CFE3D8; border-radius: 14px; overflow: hidden; background: #fff; }
-.xl-bar { display: flex; align-items: center; gap: 8px; background: #1D6F42; color: #fff; font-size: 13px; font-weight: 700; padding: 8px 12px; }
-.xl-bar i { width: 18px; height: 18px; border-radius: 4px; background: #fff; color: #1D6F42; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; }
-.xl table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
-.xl th, .xl td { border: 1px solid #E2E8E4; padding: 6px 8px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xl thead th, .xl tbody th { background: #F3F6F4; color: #6B7A71; font-weight: 700; font-size: 12px; text-align: center; }
-.xl thead th:first-child, .xl tbody th { width: 36px; }
-.xl td.hd { font-weight: 800; background: #EAF6EF; }
-.xl:not(.mail) .c-mail { display: none; }
-.xl figcaption { font-size: 13px; color: var(--ink-2); padding: 10px 12px; background: #FAFCFB; border-top: 1px solid #E2E8E4; line-height: 1.5; }
+.extra { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--line); }
+.extra label { display: grid; gap: 4px; min-width: 0; font-weight: 700; font-size: 14px; }
+.extra label em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: 12px; }
+.inp { width: 100%; min-width: 0; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; font-size: 16px; }
+.inp:focus { border-color: var(--sky); outline: none; }
 
-.drop { position: relative; display: grid; place-items: center; text-align: center; gap: 8px; padding: 24px 16px; border: 2.5px dashed #E5C9A6; border-radius: 18px; background: #FFFBF4; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
-.drop.over { border-color: var(--green); background: var(--green-soft); }
-.drop svg { width: 40px; height: 40px; color: var(--green); }
-.drop b { font-family: var(--display); font-weight: 600; font-size: 18px; }
-.drop small { color: var(--ink-2); font-size: 14px; }
-.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-.drop:focus-within { outline: 3px solid var(--sky); outline-offset: 2px; }
-.row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 10px 16px; font-weight: 800; font-size: 15px; border: 2px solid transparent; text-decoration: none; min-height: 44px; }
-.btn svg { width: 18px; height: 18px; }
-.btn-green { background: var(--green); color: #fff; }
-.btn-green:hover { background: #18705B; }
-.btn-line { background: #fff; border-color: var(--line); color: var(--ink); }
-.btn-line:hover { border-color: #E5C9A6; }
-.btn-red { background: var(--red); color: #fff; }
-.btn-red:hover { background: var(--red-d); }
-details.paste { margin-top: 12px; }
-details.paste summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink-2); }
-details.paste textarea { margin-top: 8px; min-height: 120px; resize: vertical; }
+/* Ana yerleşim: ortada düğme, sağda katılımcılar */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; margin-top: 20px; }
 
-.summary { margin-top: 16px; border-radius: 16px; padding: 14px 16px; background: var(--green-soft); }
-.summary .ok { font-weight: 800; color: #12604D; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.chip { background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 14px; font-weight: 600; border: 1px solid #CDE7DE; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chip.more { background: transparent; border-style: dashed; }
-.linkbtn { border: 0; background: none; padding: 0; text-decoration: underline; font-weight: 700; color: var(--ink-2); font-size: 14px; }
-.msgs { margin-top: 12px; display: grid; gap: 8px; }
-.msg { border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600; }
-.msg.err { background: var(--err-bg); color: #8E1622; }
-.msg.warn { background: var(--warn-bg); color: #6B4700; }
-
-/* Büyük düğme */
-.stage { display: grid; justify-items: center; gap: 12px; padding-block: 40px 24px; }
-.big { position: relative; width: min(260px, 70vw); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; color: #fff; background: radial-gradient(circle at 35% 30%, #FF6B6B 0%, var(--red) 45%, var(--red-d) 100%); box-shadow: 0 12px 0 #8E1622, 0 24px 40px rgba(184,32,45,0.35); display: grid; place-items: center; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); -webkit-tap-highlight-color: transparent; }
+.stage { display: grid; place-items: center; align-content: center; gap: 16px; min-height: 560px; padding-block: 32px; }
+.big { position: relative; width: min(280px, 70vw); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; color: #fff; background: radial-gradient(circle at 35% 30%, #FF6B6B 0%, var(--red) 45%, var(--red-d) 100%); box-shadow: 0 12px 0 #8E1622, 0 24px 40px rgba(184,32,45,0.35); display: grid; place-items: center; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); -webkit-tap-highlight-color: transparent; }
 .big::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 4px dashed var(--gold); }
 .big:hover { transform: translateY(-3px) scale(1.02); }
 .big:active { transform: translateY(8px); box-shadow: 0 4px 0 #8E1622, 0 10px 20px rgba(184,32,45,0.3); }
 .big:disabled { cursor: progress; }
 .big .in { display: grid; justify-items: center; gap: 6px; padding: 24px; }
-.big svg { width: 52px; height: 52px; }
-.big .t { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 5vw, 28px); line-height: 1.1; letter-spacing: 0.02em; }
+.big svg { width: 56px; height: 56px; }
+.big .t { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 5vw, 30px); line-height: 1.05; letter-spacing: 0.02em; }
 .big .s { font-weight: 700; font-size: 14px; opacity: 0.9; }
-.ticker { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 5vw, 34px); min-height: 1.3em; color: var(--red); text-align: center; }
-.stage-msg { min-height: 1.5em; font-weight: 700; text-align: center; max-width: 36em; }
+.ticker { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 4vw, 34px); min-height: 1.3em; color: var(--red); text-align: center; }
+.stage-msg { min-height: 1.5em; font-weight: 700; text-align: center; max-width: 30em; }
 .stage-msg.err { color: #8E1622; }
 @media (prefers-reduced-motion: no-preference) {
   .big::before { animation: spin 18s linear infinite; }
@@ -201,8 +147,75 @@ details.paste textarea { margin-top: 8px; min-height: 120px; resize: vertical; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
+/* Katılımcı paneli */
+.side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 32px); background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: 0 4px 0 var(--line); transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.side.over { border-color: var(--green); background: #F6FCFA; }
+.side-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.side-h h2 { font-size: 22px; display: flex; align-items: center; gap: 8px; }
+.count { min-width: 32px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--red); color: #fff; font-family: var(--display); font-size: 16px; display: inline-grid; place-items: center; }
+.linkbtn { border: 0; background: none; padding: 4px 0; text-decoration: underline; font-weight: 700; color: var(--ink-2); font-size: 14px; }
+
+.add { display: grid; gap: 8px; }
+.add-row { display: flex; gap: 8px; }
+.add-row .inp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 8px 16px; font-weight: 800; font-size: 15px; border: 2px solid transparent; text-decoration: none; min-height: 44px; white-space: nowrap; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: var(--red-d); }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #18705B; }
+.btn-line { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn-line:hover { border-color: #E5C9A6; }
+.hint { font-size: 13px; color: var(--ink-2); }
+
+.or { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.or::before, .or::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+
+.xlrow { display: flex; gap: 8px; }
+.upload { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 2px dashed #E5C9A6; border-radius: 12px; background: #FFFBF4; font-weight: 800; font-size: 15px; color: var(--green); text-align: center; }
+.upload svg { width: 18px; height: 18px; flex: none; }
+.upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.upload:focus-within { outline: 3px solid var(--sky); outline-offset: 2px; }
+.upload:hover { background: var(--green-soft); }
+
+details.xlhelp summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+.xl { margin: 8px 0 0; border: 2px solid #CFE3D8; border-radius: 12px; overflow: hidden; background: #fff; }
+.xl-bar { display: flex; align-items: center; gap: 8px; background: #1D6F42; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 10px; }
+.xl-bar i { width: 16px; height: 16px; border-radius: 4px; background: #fff; color: #1D6F42; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 11px; }
+.xl table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+.xl th, .xl td { border: 1px solid #E2E8E4; padding: 4px 8px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xl thead th, .xl tbody th { background: #F3F6F4; color: #6B7A71; font-weight: 700; font-size: 11px; text-align: center; }
+.xl thead th:first-child, .xl tbody th { width: 28px; }
+.xl td.hd { font-weight: 800; background: #EAF6EF; }
+.xl:not(.mail) .c-mail { display: none; }
+.xl figcaption { font-size: 12px; color: var(--ink-2); padding: 8px 10px; background: #FAFCFB; border-top: 1px solid #E2E8E4; line-height: 1.5; }
+.xl .ornek { display: block; margin-top: 6px; }
+
+.people { list-style: none; margin: 0; padding: 4px; flex: 1 1 auto; min-height: 120px; overflow-y: auto; border-radius: 14px; background: #FFFBF4; border: 2px solid var(--line); counter-reset: k; }
+.people li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 32px; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; border-radius: 10px; }
+.people li + li { border-top: 1px solid #F3E8D9; }
+.people li:hover { background: #FFF1DC; }
+.people .no { font-size: 12px; font-weight: 800; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.people .nm { min-width: 0; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.people .nm small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people li.bad .nm small { color: #B8202D; }
+.people .x { width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.people .x:hover { background: var(--err-bg); color: var(--red-d); }
+.people .empty { display: block; text-align: center; color: var(--ink-2); font-size: 14px; padding: 24px 12px; border: 0; }
+.people .empty:hover { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .people li.new { animation: slide 380ms var(--ease) both; }
+}
+@keyframes slide { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+.msgs { display: grid; gap: 6px; }
+.msgs:empty { display: none; }
+.msg { border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+.msg.err { background: var(--err-bg); color: #8E1622; }
+.msg.warn { background: var(--warn-bg); color: #6B4700; }
+
 /* Sonuçlar */
-.result { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: 0 6px 0 var(--line); margin-bottom: 32px; }
+.result { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: 0 6px 0 var(--line); margin-block: 24px 32px; scroll-margin-top: 16px; }
 .result h2 { font-size: clamp(26px, 4.5vw, 34px); text-align: center; }
 .result .rlead { text-align: center; color: var(--ink-2); margin-top: 8px; }
 .r-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
@@ -212,35 +225,50 @@ details.paste textarea { margin-top: 8px; min-height: 120px; resize: vertical; }
 .pair span small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; }
 .pair span:last-child { text-align: right; }
 .pair svg { width: 22px; height: 22px; color: var(--red); }
+/* Toplantıda ekran paylaşımında okunsun diye büyük yazı */
+.big-pairs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.big-pairs .pair { padding: 14px 16px; border-color: #F2D3A8; }
+.big-pairs .pair span { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.2; }
+.big-pairs .pair span small { font-family: var(--body); font-size: 13px; margin-bottom: 2px; }
+.big-pairs .pair svg { width: 28px; height: 28px; }
 .winners { margin-top: 24px; }
-.winners h3 { font-size: 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.winners h3 { font-size: 20px; margin-bottom: 12px; }
 .wl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .w { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 14px 16px; min-width: 0; }
-.w .rank { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 20px; flex: none; }
-.w b { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; min-width: 0; }
+.w .rank { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 20px; flex: none; }
+.w b { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; min-width: 0; }
 .w small { display: block; font-size: 13px; color: var(--ink-2); font-family: var(--body); font-weight: 600; }
 .w.asil { background: #FFF4D6; border: 2px solid var(--gold); }
 .w.asil .rank { background: var(--gold); color: var(--ink); }
 .w.yedek { background: #F1F3F7; border: 2px solid #D5DAE3; }
 .w.yedek .rank { background: #D5DAE3; color: var(--ink); }
 .sent { margin: 20px auto 0; max-width: 34em; text-align: center; }
-.sent .big-n { font-family: var(--display); font-weight: 700; font-size: 56px; color: var(--green); line-height: 1; }
+.sent .big-n { font-family: var(--display); font-weight: 800; font-size: 56px; color: var(--green); line-height: 1; }
 .fail-list { margin-top: 16px; }
 @media (prefers-reduced-motion: no-preference) {
   .pop { animation: pop 520ms var(--ease) both; }
 }
 @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
 
-/* Alt bilgi */
 .foot { text-align: center; padding-block: 24px 48px; color: var(--ink-2); font-size: 15px; }
 .foot .cta { display: inline-flex; margin-top: 12px; }
 
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
-@media (max-width: 720px) {
-  .opts, .fields, .list-grid { grid-template-columns: minmax(0, 1fr); }
-  .panel, .result { padding: 18px; border-radius: 20px; }
-  .step-h { font-size: 20px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; max-height: none; order: 1; }
+  .people { max-height: 320px; }
+  .stage { order: 2; min-height: 0; padding-block: 32px 16px; }
+  .extra { grid-template-columns: 1fr 1fr; }
+  .extra label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .sep { display: none; }
+  .bar-row { gap: 12px; }
+  .grp { width: 100%; }
+  .extra { grid-template-columns: minmax(0, 1fr); }
+  .result { padding: 18px; }
 }
 </style>
 </head>
@@ -251,7 +279,7 @@ details.paste textarea { margin-top: 8px; min-height: 120px; resize: vertical; }
   <div class="wrap top-in">
     <a class="brand" href="../../" aria-label="Vandivansi Media ana sayfa"><span class="m">V</span><b>VANDİVANSİ</b><small>MEDIA</small></a>
     <nav class="crumb" aria-label="Konum">
-      <a href="../">Kurumsal Ortaklar</a><span aria-hidden="true">/</span><span aria-current="page">Yılbaşı Çekilişi</span>
+      <a href="../">Kurumsal Ortaklar</a><span aria-hidden="true">/</span><span aria-current="page">Online Çekiliş</span>
     </nav>
   </div>
 </header>
@@ -264,141 +292,134 @@ details.paste textarea { margin-top: 8px; min-height: 120px; resize: vertical; }
 <main id="ana" class="wrap">
   <section class="intro">
     <span class="kicker">Kurumsal Ortaklar · Ücretsiz araç</span>
-    <h1><span class="y">Yılbaşı</span> Çekilişi</h1>
-    <p class="lead">Listeni yükle, çekiliş türünü seç, büyük düğmeye bas. Gerisini biz hallederiz.</p>
+    <h1>Online <span class="y">Çekiliş</span></h1>
+    <p class="lead">Hediyeleşme ya da kazanan seçme. İsimleri ekle, türünü seç, büyük düğmeye bas.</p>
   </section>
 
-  <!-- 1. Çekiliş türü -->
-  <section class="panel" aria-labelledby="h-tur">
-    <h2 class="step-h" id="h-tur"><span class="num">1</span>Çekiliş türü</h2>
-    <div class="opts" role="radiogroup" aria-labelledby="h-tur">
-      <div class="opt">
-        <input type="radio" name="tur" id="tur-esli" value="esli" checked>
-        <label for="tur-esli">
-          <span class="ic" style="background:#FFE3E5;color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg></span>
-          <span><b>Eşli çekiliş</b><small>Hediyeleşme. Herkes bir kişiye hediye alır, bir kişiden hediye alır.</small></span>
+  <!-- İnce ayar şeridi -->
+  <section class="bar" aria-label="Çekiliş ayarları">
+    <div class="bar-row">
+      <div class="grp" role="radiogroup" aria-labelledby="l-tur">
+        <span class="grp-l" id="l-tur">Çekiliş türü</span>
+        <div class="seg">
+          <span class="pill">
+            <input type="radio" name="tur" id="tur-esli" value="esli" checked>
+            <label for="tur-esli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg>Eşli</label>
+            <button type="button" class="help" aria-label="Eşli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-esli">?</button>
+            <span class="tip" role="tooltip" id="tip-esli"><b>Eşli çekiliş (hediyeleşme):</b> Herkes listeden rastgele bir kişiye hediye alır ve rastgele bir kişiden hediye alır. Kimse kendine çıkmaz, kimse iki hediye almaz, kimse boşta kalmaz. <b>Kişi sayısı çift olmalı</b> (en az 4 kişi).</span>
+          </span>
+          <span class="pill">
+            <input type="radio" name="tur" id="tur-tekli" value="tekli">
+            <label for="tur-tekli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Tekli</label>
+            <button type="button" class="help" aria-label="Tekli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-tekli">?</button>
+            <span class="tip" role="tooltip" id="tip-tekli"><b>Tekli çekiliş (kazanan seçme):</b> Listeden rastgele kazananlar (asil) ve yedekler seçilir. Örneğin 150 kişiden 3 asil, 3 yedek. Bir asil gelmezse yerine sırayla yedekler geçer.</span>
+          </span>
+        </div>
+      </div>
+
+      <span class="sep" aria-hidden="true"></span>
+
+      <!-- Eşli: bildirim şekli -->
+      <div class="grp" id="ayar-esli" role="radiogroup" aria-labelledby="l-giz">
+        <span class="grp-l" id="l-giz">Sonuçlar</span>
+        <div class="seg">
+          <span class="pill">
+            <input type="radio" name="giz" id="giz-gizli" value="gizli">
+            <label for="giz-gizli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Gizli <span class="badge" id="mailBadge" hidden>yakında</span></label>
+            <button type="button" class="help" aria-label="Gizli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-gizli">?</button>
+            <span class="tip" role="tooltip" id="tip-gizli"><b>Gizli çekiliş (mail ile):</b> Çekilişten sonra her katılımcıya, kime hediye alacağını yazan şık bir mail gider. Kimse kendisine kimin hediye alacağını bilmez. Her ismin yanında e-posta olmalı. Tüm eşleşmeler yetkili için Excel olarak da iner. <span id="mailYakinda">Mail sistemi hosting kurulunca açılacak.</span></span>
+          </span>
+          <span class="pill">
+            <input type="radio" name="giz" id="giz-acik" value="acik" checked>
+            <label for="giz-acik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>Açık</label>
+            <button type="button" class="help" aria-label="Açık çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-acik">?</button>
+            <span class="tip" role="tooltip" id="tip-acik"><b>Açık çekiliş (mailsiz):</b> Mail gönderilmez, e-posta gerekmez. Çekiliş bitince tüm eşleşmeler Excel dosyası olarak bilgisayarına iner. Eşleşmeler ekranda da büyük yazıyla görünür; toplantıda ekranını paylaşırsan herkes kime hediye alacağını okuyabilir.</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Tekli: asil ve yedek -->
+      <div class="grp" id="ayar-tekli" hidden>
+        <span class="nunit"><span class="num-l" id="l-asil">Asil</span>
+        <span class="stepper"><button type="button" data-step="asil" data-d="-1" aria-label="Asil sayısını azalt">−</button><input type="number" id="asil" value="3" min="1" max="999" inputmode="numeric" aria-labelledby="l-asil"><button type="button" data-step="asil" data-d="1" aria-label="Asil sayısını artır">+</button></span></span>
+        <span class="nunit"><span class="num-l" id="l-yedek">Yedek</span>
+        <span class="stepper"><button type="button" data-step="yedek" data-d="-1" aria-label="Yedek sayısını azalt">−</button><input type="number" id="yedek" value="3" min="0" max="999" inputmode="numeric" aria-labelledby="l-yedek"><button type="button" data-step="yedek" data-d="1" aria-label="Yedek sayısını artır">+</button></span></span>
+        <button type="button" class="help" aria-label="Asil ve yedek nedir?" aria-expanded="false" aria-describedby="tip-sayi">?</button>
+        <span class="tip" role="tooltip" id="tip-sayi"><b>Asil:</b> kazananlar. <b>Yedek:</b> bir asil gelmezse ya da ödülü almazsa sırayla yerine geçecek kişiler. Yedek istemiyorsan 0 yap.</span>
+      </div>
+    </div>
+
+    <!-- Gizli çekiliş bilgileri -->
+    <div class="extra" id="ayar-gizli" hidden>
+      <label>Firma adı <em>(mailde görünür)</em><input class="inp" type="text" id="firma" maxlength="60" autocomplete="organization" placeholder="Örnek: Yıldız Lojistik"></label>
+      <label>Erişim kodu <em>(size verdiğimiz kod)</em><input class="inp" type="password" id="kod" maxlength="64" autocomplete="off"></label>
+      <label>Mailde yazacak not <em>(isteğe bağlı)</em><input class="inp" type="text" id="not" maxlength="200" placeholder="Örnek: Hediye bütçesi 500 ₺, hediyeleri cuma ofiste açıyoruz."></label>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- Ortada büyük düğme -->
+    <section class="stage" aria-label="Çekilişi başlat">
+      <button type="button" class="big" id="cek">
+        <span class="in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg>
+          <span class="t">ÇEKİLİŞİ <br>BAŞLAT</span>
+          <span class="s" id="cekAlt">Önce isimleri ekle</span>
+        </span>
+      </button>
+      <div class="ticker" id="ticker" aria-hidden="true"></div>
+      <p class="stage-msg" id="cekMsg" role="status"></p>
+    </section>
+
+    <!-- Sağda katılımcılar -->
+    <aside class="side" id="side" aria-labelledby="h-liste">
+      <div class="side-h">
+        <h2 id="h-liste">Katılımcılar <span class="count" id="sayac" aria-label="kişi sayısı">0</span></h2>
+        <button type="button" class="linkbtn" id="temizle" hidden>Temizle</button>
+      </div>
+
+      <form class="add" id="ekleForm" novalidate>
+        <div class="add-row">
+          <label class="sr" for="yeniAd">Ad Soyad</label>
+          <input class="inp" id="yeniAd" type="text" maxlength="80" autocomplete="off" placeholder="Ad Soyad yaz">
+          <button type="submit" class="btn btn-red" id="ekleBtn">Ekle</button>
+        </div>
+        <label class="sr" for="yeniMail">E-posta</label>
+        <input class="inp" id="yeniMail" type="email" maxlength="254" autocomplete="off" placeholder="E-posta (gizli çekiliş için)" hidden>
+        <p class="hint">Enter'a basarak hızlıca ekleyebilirsin. Birden fazla ismi alt alta kopyalayıp kutuya yapıştırırsan hepsi eklenir.</p>
+      </form>
+
+      <div class="or">ya da</div>
+
+      <div class="xlrow">
+        <label class="upload" id="upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Excel'den yükle
+          <input type="file" id="dosya" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" aria-label="Excel dosyası seç (.xlsx, .xls, .csv)">
         </label>
-        <button type="button" class="help" aria-label="Eşli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-esli">?</button>
-        <div class="tip" role="tooltip" id="tip-esli">Herkes listeden rastgele bir kişiye hediye alır ve rastgele bir kişiden hediye alır. Kimse kendine çıkmaz, kimse iki hediye almaz, kimse boşta kalmaz. Kişi sayısı tek ya da çift olabilir, en az 3 kişi yeter.</div>
       </div>
-      <div class="opt">
-        <input type="radio" name="tur" id="tur-tekli" value="tekli">
-        <label for="tur-tekli">
-          <span class="ic" style="background:#FFF4D6;color:var(--gold-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>
-          <span><b>Tekli çekiliş</b><small>Kazanan seçme. Listeden asil ve yedek kazananlar çıkar.</small></span>
-        </label>
-        <button type="button" class="help" aria-label="Tekli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-tekli">?</button>
-        <div class="tip" role="tooltip" id="tip-tekli">Listeden rastgele kazananlar (asil) ve yedekler seçilir. Örneğin 150 kişiden 3 asil, 3 yedek. Bir asil gelmezse yerine sırayla yedekler geçer.</div>
-      </div>
-    </div>
+      <details class="xlhelp" id="xlDetay" open>
+        <summary>Excel nasıl olmalı?</summary>
+        <figure class="xl" id="xlOrnek">
+          <div class="xl-bar"><i aria-hidden="true">X</i>katilimcilar.xlsx</div>
+          <table>
+            <thead><tr><th></th><th>A</th><th class="c-mail">B</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td class="hd">Ad Soyad</td><td class="hd c-mail">E-posta</td></tr>
+              <tr><th>2</th><td>Ayşe Yılmaz</td><td class="c-mail">ayse@firma.com</td></tr>
+              <tr><th>3</th><td>Mehmet Kaya</td><td class="c-mail">mehmet@firma.com</td></tr>
+              <tr><th>4</th><td>…</td><td class="c-mail">…</td></tr>
+            </tbody>
+          </table>
+          <figcaption><span id="xlNot">1. satıra başlık, isimler A sütununa alt alta.</span>
+            <button type="button" class="linkbtn ornek" id="ornekIndir">Örnek Excel'i indir</button></figcaption>
+        </figure>
+      </details>
 
-    <!-- Eşli ayarları -->
-    <div id="ayar-esli">
-      <h3 class="sub-h" id="h-giz">Sonuçlar nasıl bildirilsin?</h3>
-      <div class="opts" role="radiogroup" aria-labelledby="h-giz">
-        <div class="opt">
-          <input type="radio" name="giz" id="giz-gizli" value="gizli">
-          <label for="giz-gizli">
-            <span class="ic" style="background:#E3F4EE;color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span><b>Gizli çekiliş</b><small>Herkese mail gider. Kimse kimin kendisine hediye aldığını bilmez.</small><span class="badge" id="mailBadge" hidden>Hosting kurulunca açılacak</span></span>
-          </label>
-          <button type="button" class="help" aria-label="Gizli çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-gizli">?</button>
-          <div class="tip" role="tooltip" id="tip-gizli">Çekilişten sonra her katılımcıya, kime hediye alacağını yazan şık bir mail gider. Kimse kendisine kimin hediye alacağını bilmez. Listede her ismin yanında e-posta adresi olmalı. Tüm eşleşmeler yetkili için Excel dosyası olarak da bilgisayarına iner.</div>
-        </div>
-        <div class="opt">
-          <input type="radio" name="giz" id="giz-acik" value="acik" checked>
-          <label for="giz-acik">
-            <span class="ic" style="background:#E6F2FB;color:#2B7BB0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg></span>
-            <span><b>Açık çekiliş</b><small>Mail gitmez. Sonuçlar sana Excel olarak iner, herkese sen söylersin.</small></span>
-          </label>
-          <button type="button" class="help" aria-label="Açık çekiliş nasıl işler?" aria-expanded="false" aria-describedby="tip-acik">?</button>
-          <div class="tip" role="tooltip" id="tip-acik">Mail gönderilmez, e-posta adresi gerekmez. Çekiliş bitince tüm eşleşmeler Excel dosyası olarak bilgisayarına iner. Kimin kime hediye alacağını kişilere sen tek tek söylersin.</div>
-        </div>
-      </div>
-
-      <div id="ayar-gizli" hidden>
-        <div class="fields">
-          <label class="field"><span>Firma adı <em>(mailde görünür)</em></span><input type="text" id="firma" maxlength="60" autocomplete="organization" placeholder="Örnek: Yıldız Lojistik"></label>
-          <label class="field">
-            <span>Erişim kodu</span>
-            <input type="password" id="kod" maxlength="64" autocomplete="off" placeholder="Size verdiğimiz kod">
-          </label>
-          <label class="field full"><span>Mailde yazacak not <em>(isteğe bağlı)</em></span><input type="text" id="not" maxlength="200" placeholder="Örnek: Hediye bütçesi 500 ₺. Hediyeleri 30 Aralık'ta ofiste açıyoruz."></label>
-        </div>
-        <p class="note">Erişim kodu, mail sistemini kötüye kullanılmaya karşı korur. Kodu Vandivansi Media'dan alırsınız.</p>
-      </div>
-    </div>
-
-    <!-- Tekli ayarları -->
-    <div id="ayar-tekli" hidden>
-      <h3 class="sub-h">Kaç kişi çekilsin?
-        <span class="tipwrap"><button type="button" class="help inl" aria-label="Asil ve yedek nedir?" aria-expanded="false" aria-describedby="tip-sayi">?</button><span class="tip" role="tooltip" id="tip-sayi">Asil: kazananlar. Yedek: bir asil gelmezse ya da ödülü almazsa sırayla yerine geçecek kişiler. Yedek istemiyorsan 0 bırak.</span></span>
-      </h3>
-      <div class="fields">
-        <div class="field"><span id="l-asil">Asil sayısı</span>
-          <div class="stepper"><button type="button" data-step="asil" data-d="-1" aria-label="Asil sayısını azalt">−</button><input type="number" id="asil" value="3" min="1" max="999" inputmode="numeric" aria-labelledby="l-asil"><button type="button" data-step="asil" data-d="1" aria-label="Asil sayısını artır">+</button></div>
-        </div>
-        <div class="field"><span id="l-yedek">Yedek sayısı</span>
-          <div class="stepper"><button type="button" data-step="yedek" data-d="-1" aria-label="Yedek sayısını azalt">−</button><input type="number" id="yedek" value="3" min="0" max="999" inputmode="numeric" aria-labelledby="l-yedek"><button type="button" data-step="yedek" data-d="1" aria-label="Yedek sayısını artır">+</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Liste -->
-  <section class="panel" aria-labelledby="h-liste">
-    <h2 class="step-h" id="h-liste"><span class="num">2</span>Katılımcı listesi</h2>
-    <div class="list-grid">
-      <figure class="xl" id="xlOrnek">
-        <div class="xl-bar"><i aria-hidden="true">X</i>katilimcilar.xlsx · Örnek düzen</div>
-        <table>
-          <thead><tr><th></th><th>A</th><th class="c-mail">B</th></tr></thead>
-          <tbody>
-            <tr><th>1</th><td class="hd">Ad Soyad</td><td class="hd c-mail">E-posta</td></tr>
-            <tr><th>2</th><td>Ayşe Yılmaz</td><td class="c-mail">ayse@firma.com</td></tr>
-            <tr><th>3</th><td>Mehmet Kaya</td><td class="c-mail">mehmet@firma.com</td></tr>
-            <tr><th>4</th><td>Zeynep Demir</td><td class="c-mail">zeynep@firma.com</td></tr>
-            <tr><th>5</th><td>Can Öztürk</td><td class="c-mail">can@firma.com</td></tr>
-            <tr><th>6</th><td>…</td><td class="c-mail">…</td></tr>
-          </tbody>
-        </table>
-        <figcaption id="xlNot">1. satıra başlık yaz. İsimleri A sütununa alt alta sırala. Her satıra bir kişi.</figcaption>
-      </figure>
-
-      <div>
-        <div class="drop" id="drop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          <b>Excel dosyanı buraya bırak</b>
-          <small>ya da tıklayıp seç · .xlsx, .xls, .csv</small>
-          <input type="file" id="dosya" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" aria-label="Excel dosyası seç">
-        </div>
-        <div class="row-btns">
-          <button type="button" class="btn btn-line" id="ornekIndir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Örnek Excel'i indir</button>
-        </div>
-        <details class="paste">
-          <summary>Excel'in yok mu? İsimleri buraya yapıştır</summary>
-          <label class="sr" for="yapistir">İsim listesi</label>
-          <textarea id="yapistir" placeholder="Her satıra bir kişi yaz.&#10;Ayşe Yılmaz&#10;Mehmet Kaya"></textarea>
-        </details>
-      </div>
-    </div>
-
-    <div class="summary" id="ozet" hidden aria-live="polite"></div>
-    <div class="msgs" id="mesajlar" aria-live="polite"></div>
-  </section>
-
-  <!-- Büyük düğme -->
-  <section class="stage" aria-label="Çekilişi başlat">
-    <button type="button" class="big" id="cek">
-      <span class="in">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg>
-        <span class="t">ÇEKİLİŞİ <br>BAŞLAT</span>
-        <span class="s" id="cekAlt">Önce listeyi yükle</span>
-      </span>
-    </button>
-    <div class="ticker" id="ticker" aria-hidden="true"></div>
-    <p class="stage-msg" id="cekMsg" role="status"></p>
-  </section>
+      <ol class="people" id="kisiler" aria-label="Katılımcı listesi"></ol>
+      <div class="msgs" id="mesajlar" aria-live="polite"></div>
+    </aside>
+  </div>
 
   <section class="result" id="sonuc" hidden tabindex="-1" aria-live="polite"></section>
 </main>
@@ -430,7 +451,8 @@ const MAX = 1000;
 })();
 
 /* Durum */
-const S = { tur: "esli", giz: "acik", list: [], kaynak: "", mailHazir: false, son: null, busy: false };
+const S = { tur: "esli", giz: "acik", list: [], mailHazir: false, son: null, busy: false, okumaHata: "", sonEklenen: new Set() };
+let sira = 0;
 
 /* Yardım baloncukları: dokunmatik için tıklayınca aç/kapat */
 document.addEventListener("click", e => {
@@ -451,6 +473,7 @@ async function mailKontrol() {
   } catch { S.mailHazir = false; }
   $("giz-gizli").disabled = !S.mailHazir;
   $("mailBadge").hidden = S.mailHazir;
+  $("mailYakinda").hidden = S.mailHazir;
   if (S.mailHazir) { $("giz-gizli").checked = true; S.giz = "gizli"; }
   arayuz();
 }
@@ -474,16 +497,16 @@ const AD_RE = /^(ad|adı|isim|ismi|ad\s*soyad|adı\s*soyadı|ad[\s-]*soyad(ı)?|
 const MAIL_RE = /^(e-?posta|e-?mail|mail|e-?posta adresi|mail adresi)$/;
 const kucuk = s => s.toLocaleLowerCase("tr");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const temizle = s => String(s ?? "").replace(/\s+/g, " ").trim();
 function kisiler(rows) {
-  rows = rows.map(r => r.map(c => String(c ?? "").replace(/\s+/g, " ").trim())).filter(r => r.some(Boolean));
+  rows = rows.map(r => r.map(temizle)).filter(r => r.some(Boolean));
   if (!rows.length) return [];
   let adCol = -1, mailCol = -1, start = 0;
-  const ilk = rows[0];
-  ilk.forEach((c, i) => { const k = kucuk(c); if (adCol < 0 && AD_RE.test(k)) adCol = i; if (mailCol < 0 && MAIL_RE.test(k)) mailCol = i; });
+  rows[0].forEach((c, i) => { const k = kucuk(c); if (adCol < 0 && AD_RE.test(k)) adCol = i; if (mailCol < 0 && MAIL_RE.test(k)) mailCol = i; });
   if (adCol >= 0 || mailCol >= 0) start = 1;
   if (mailCol < 0) {
     const ornek = rows.slice(start, start + 20);
-    const w = Math.max(...ornek.map(r => r.length));
+    const w = Math.max(0, ...ornek.map(r => r.length));
     for (let i = 0; i < w; i++) if (ornek.filter(r => r[i] && r[i].includes("@")).length >= Math.ceil(ornek.length / 2)) { mailCol = i; break; }
   }
   if (adCol < 0) { const r = rows[start] || []; adCol = r.findIndex((c, i) => c && i !== mailCol); if (adCol < 0) adCol = 0; }
@@ -491,43 +514,62 @@ function kisiler(rows) {
     .filter(k => k.ad || k.eposta);
 }
 
+/* Listeye kişi ekle: birebir aynı kayıt (isim + e-posta) ikinci kez eklenmez */
+function ekle(yeni) {
+  const var_ = new Set(S.list.map(k => kucuk(k.ad) + "|" + k.eposta));
+  S.sonEklenen = new Set();
+  let n = 0;
+  for (const k of yeni) {
+    if (S.list.length >= MAX) { S.okumaHata = `Liste en fazla ${MAX} kişi olabilir.`; break; }
+    const key = kucuk(k.ad) + "|" + k.eposta;
+    if (var_.has(key)) continue;
+    var_.add(key);
+    const id = ++sira;
+    S.list.push({ id, ad: k.ad, eposta: k.eposta });
+    S.sonEklenen.add(id); n++;
+  }
+  arayuz();
+  return n;
+}
+
 async function dosyaOku(file) {
   if (!file) return;
-  if (file.size > 5 * 1024 * 1024) return listeAyarla([], "", "Dosya çok büyük. En fazla 5 MB olmalı.");
+  S.okumaHata = "";
+  if (file.size > 5 * 1024 * 1024) { S.okumaHata = "Dosya çok büyük. En fazla 5 MB olmalı."; return arayuz(); }
   $("cekMsg").textContent = "Dosya okunuyor…"; $("cekMsg").className = "stage-msg";
   try {
     const X = await xlsx();
     const wb = X.read(await file.arrayBuffer(), { type: "array" });
-    const ws = wb.Sheets[wb.SheetNames[0]];
-    const rows = X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
-    $("yapistir").value = "";
-    listeAyarla(kisiler(rows), file.name);
-  } catch (err) {
-    listeAyarla([], "", "Dosya okunamadı. Excel (.xlsx) ya da .csv dosyası olduğundan emin ol.");
+    const rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: "" });
+    const L = kisiler(rows);
+    if (!L.length) S.okumaHata = "Dosyada isim bulunamadı. İsimler A sütununda alt alta olmalı.";
+    const n = ekle(L);
+    $("cekMsg").textContent = L.length ? `${file.name} dosyasından ${n} kişi eklendi.` : "";
+    if (n) $("xlDetay").open = false;
+    return;
+  } catch {
+    S.okumaHata = "Dosya okunamadı. Excel (.xlsx) ya da .csv dosyası olduğundan emin ol.";
+    arayuz();
   }
   $("cekMsg").textContent = "";
 }
 
-function listeAyarla(list, kaynak, hata) {
-  S.list = list.slice(0, MAX + 1); S.kaynak = kaynak; S.okumaHata = hata || "";
-  arayuz();
-}
-
 /* Kontroller */
+const mailli = () => S.tur === "esli" && S.giz === "gizli";
 function kontrol() {
   const L = S.list, err = [], warn = [];
   if (S.okumaHata) err.push(S.okumaHata);
   if (!L.length) return { err, warn, bos: true };
-  if (L.length > MAX) err.push(`Liste en fazla ${MAX} kişi olabilir.`);
   const adlar = new Map();
-  L.forEach(k => { const a = k.ad.toLocaleLowerCase("tr"); if (a) adlar.set(a, (adlar.get(a) || 0) + 1); });
-  const tekrar = [...adlar].filter(([, n]) => n > 1).map(([a]) => L.find(k => k.ad.toLocaleLowerCase("tr") === a).ad);
+  L.forEach(k => { const a = kucuk(k.ad); if (a) adlar.set(a, (adlar.get(a) || 0) + 1); });
+  const tekrar = [...adlar].filter(([, n]) => n > 1).map(([a]) => L.find(k => kucuk(k.ad) === a).ad);
   const adsiz = L.filter(k => !k.ad).length;
   if (S.tur === "esli") {
-    if (L.length < 3) err.push("Eşli çekiliş için en az 3 kişi gerekli.");
-    if (adsiz) err.push(`${adsiz} satırda isim yok. Her satıra bir isim yaz.`);
+    if (L.length < 4) err.push("Eşli çekiliş için en az 4 kişi gerekli.");
+    else if (L.length % 2) err.push(`Eşli çekilişte kişi sayısı çift olmalı. Şu an ${L.length} kişi var: 1 kişi ekle ya da 1 kişiyi çıkar.`);
+    if (adsiz) err.push(`${adsiz} kişinin ismi yok. İsmi olmayanları listeden çıkar.`);
     if (tekrar.length) err.push(`Aynı isim birden fazla kez var: ${tekrar.slice(0, 5).join(", ")}. Karışmaması için soyadı ya da baş harf ekle.`);
-    if (S.giz === "gizli") {
+    if (mailli()) {
       const eksik = L.filter(k => !k.eposta).map(k => k.ad || "(isimsiz)");
       const hatali = L.filter(k => k.eposta && !EMAIL.test(k.eposta)).map(k => k.eposta);
       const mails = new Map(); L.forEach(k => k.eposta && mails.set(k.eposta, (mails.get(k.eposta) || 0) + 1));
@@ -537,11 +579,11 @@ function kontrol() {
       if (mt.length) err.push(`Aynı e-posta birden fazla kişide: ${mt.slice(0, 3).join(", ")}.`);
     }
   } else {
-    if (adsiz) warn.push(`${adsiz} satırda isim yok, bu satırlar çekilişe girmeyecek.`);
-    if (tekrar.length) warn.push(`Aynı isim birden fazla kez var: ${tekrar.slice(0, 5).join(", ")}. Aynı kişiyse listeden birini sil.`);
+    if (adsiz) warn.push(`${adsiz} kişinin ismi yok, bunlar çekilişe girmeyecek.`);
+    if (tekrar.length) warn.push(`Aynı isim birden fazla kez var: ${tekrar.slice(0, 5).join(", ")}. Aynı kişiyse birini çıkar.`);
     const n = L.filter(k => k.ad).length, a = sayi("asil"), y = sayi("yedek");
     if (a < 1) err.push("En az 1 asil seçilmeli.");
-    else if (a + y > n) err.push(`Listede ${n} kişi var ama ${a} asil + ${y} yedek = ${a + y} kişi istedin. Sayıları azalt.`);
+    else if (a + y > n) err.push(`Listede ${n} kişi var ama ${a} asil + ${y} yedek = ${a + y} kişi istedin. Sayıları azalt ya da kişi ekle.`);
   }
   return { err, warn, bos: false };
 }
@@ -549,31 +591,35 @@ const sayi = id => Math.max(0, Math.floor(Number($(id).value) || 0));
 
 /* Ekranı güncelle */
 function arayuz() {
+  const m = mailli();
   $("ayar-esli").hidden = S.tur !== "esli";
   $("ayar-tekli").hidden = S.tur !== "tekli";
-  $("ayar-gizli").hidden = !(S.tur === "esli" && S.giz === "gizli");
-  const mailli = S.tur === "esli" && S.giz === "gizli";
-  $("xlOrnek").classList.toggle("mail", mailli);
-  $("xlNot").textContent = mailli
-    ? "1. satıra başlık yaz. İsimleri A sütununa, e-postaları B sütununa alt alta sırala. Her satıra bir kişi."
-    : "1. satıra başlık yaz. İsimleri A sütununa alt alta sırala. Her satıra bir kişi.";
-  $("yapistir").placeholder = mailli ? "Her satıra bir kişi: isim, e-posta\nAyşe Yılmaz, ayse@firma.com\nMehmet Kaya, mehmet@firma.com" : "Her satıra bir kişi yaz.\nAyşe Yılmaz\nMehmet Kaya";
+  $("ayar-gizli").hidden = !m;
+  $("yeniMail").hidden = !m;
+  $("xlOrnek").classList.toggle("mail", m);
+  $("xlNot").textContent = m ? "1. satıra başlık, isimler A sütununa, e-postalar B sütununa alt alta." : "1. satıra başlık, isimler A sütununa alt alta.";
 
-  const L = S.list, oz = $("ozet");
-  if (L.length) {
-    const goster = L.slice(0, 12);
-    oz.hidden = false;
-    oz.innerHTML = `<p class="ok"><span>✓ ${L.length} kişi yüklendi${S.kaynak ? ` <small>(${esc(S.kaynak)})</small>` : ""}</span><button type="button" class="linkbtn" id="temizle">Listeyi temizle</button></p>
-      <div class="chips">${goster.map(k => `<span class="chip" title="${esc(k.eposta)}">${esc(k.ad || k.eposta)}</span>`).join("")}${L.length > 12 ? `<span class="chip more">+${L.length - 12} kişi daha</span>` : ""}</div>`;
-  } else oz.hidden = true;
+  const L = S.list, ul = $("kisiler");
+  if (L.length && !S.doluydu) $("xlDetay").open = false;
+  S.doluydu = L.length > 0;
+  $("sayac").textContent = L.length;
+  $("temizle").hidden = !L.length;
+  ul.innerHTML = L.length
+    ? L.map((k, i) => {
+        const kotu = m && (!k.eposta || !EMAIL.test(k.eposta));
+        const alt = k.eposta ? esc(k.eposta) : (m ? "e-posta eksik" : "");
+        return `<li class="${kotu ? "bad" : ""}${S.sonEklenen.has(k.id) ? " new" : ""}"><span class="no">${i + 1}</span><span class="nm">${esc(k.ad || "(isimsiz)")}${alt ? `<small>${alt}</small>` : ""}</span><button type="button" class="x" data-sil="${k.id}" aria-label="${esc(k.ad || "Bu kişiyi")} listeden çıkar">×</button></li>`;
+      }).join("")
+    : '<li class="empty">Henüz kimse yok. Yukarıdan isim ekle ya da Excel yükle.</li>';
+  S.sonEklenen = new Set();
 
   const k = kontrol();
-  $("mesajlar").innerHTML = k.err.map(m => `<p class="msg err">${esc(m)}</p>`).join("") + k.warn.map(m => `<p class="msg warn">${esc(m)}</p>`).join("");
-  $("cekAlt").textContent = k.bos ? "Önce listeyi yükle" : k.err.length ? "Listeyi kontrol et" : `${L.length} kişi hazır`;
+  $("mesajlar").innerHTML = k.err.map(x => `<p class="msg err">${esc(x)}</p>`).join("") + k.warn.map(x => `<p class="msg warn">${esc(x)}</p>`).join("");
+  $("cekAlt").textContent = k.bos ? "Önce isimleri ekle" : k.err.length ? "Listeyi kontrol et" : `${L.length} kişi hazır`;
   return k;
 }
 
-/* Olaylar */
+/* Olaylar: ayarlar */
 document.querySelectorAll('input[name="tur"]').forEach(r => r.addEventListener("change", () => { S.tur = r.value; arayuz(); }));
 document.querySelectorAll('input[name="giz"]').forEach(r => r.addEventListener("change", () => { S.giz = r.value; arayuz(); }));
 document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
@@ -582,31 +628,59 @@ document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click"
   arayuz();
 }));
 ["asil", "yedek"].forEach(id => $(id).addEventListener("input", arayuz));
-$("dosya").addEventListener("change", e => { dosyaOku(e.target.files[0]); e.target.value = ""; });
-const drop = $("drop");
-["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
-["dragleave", "drop"].forEach(t => drop.addEventListener(t, () => drop.classList.remove("over")));
-drop.addEventListener("drop", e => { e.preventDefault(); dosyaOku(e.dataTransfer.files[0]); });
-let pt;
-$("yapistir").addEventListener("input", e => {
-  clearTimeout(pt);
-  pt = setTimeout(() => {
-    const rows = e.target.value.split(/\r?\n/).map(l => l.split(/\t|;|,/));
-    listeAyarla(kisiler(rows), e.target.value.trim() ? "yapıştırılan liste" : "");
-  }, 250);
-});
-$("ozet").addEventListener("click", e => { if (e.target.id === "temizle") { $("yapistir").value = ""; listeAyarla([], ""); } });
 
-/* Örnek Excel */
+/* Olaylar: elle ekleme */
+$("ekleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const ad = temizle($("yeniAd").value).slice(0, 80), eposta = temizle($("yeniMail").value).toLowerCase();
+  if (!ad) { $("yeniAd").focus(); return; }
+  S.okumaHata = "";
+  if (!ekle([{ ad, eposta }])) { $("cekMsg").className = "stage-msg"; $("cekMsg").textContent = `${ad} zaten listede.`; }
+  else $("cekMsg").textContent = "";
+  $("yeniAd").value = ""; $("yeniMail").value = "";
+  $("yeniAd").focus();
+  const ul = $("kisiler"); ul.scrollTop = ul.scrollHeight;
+});
+$("yeniMail").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ekleForm").requestSubmit(); } });
+/* Birden fazla satır yapıştırılırsa hepsini ekle */
+$("yeniAd").addEventListener("paste", e => {
+  const t = e.clipboardData?.getData("text") || "";
+  if (!/\r?\n/.test(t.trim())) return;
+  e.preventDefault();
+  S.okumaHata = "";
+  const n = ekle(kisiler(t.split(/\r?\n/).map(l => l.split(/\t|;|,/))));
+  $("cekMsg").className = "stage-msg"; $("cekMsg").textContent = `${n} kişi eklendi.`;
+  const ul = $("kisiler"); ul.scrollTop = ul.scrollHeight;
+});
+$("kisiler").addEventListener("click", e => {
+  const b = e.target.closest("[data-sil]"); if (!b) return;
+  const id = Number(b.dataset.sil), i = S.list.findIndex(k => k.id === id);
+  if (i >= 0) S.list.splice(i, 1);
+  S.okumaHata = "";
+  arayuz();
+  const next = $("kisiler").querySelectorAll("[data-sil]")[Math.min(i, S.list.length - 1)];
+  (next || $("yeniAd")).focus();
+});
+$("temizle").addEventListener("click", () => {
+  if (S.list.length > 5 && !confirm(`${S.list.length} kişilik liste silinsin mi?`)) return;
+  S.list = []; S.okumaHata = ""; $("cekMsg").textContent = ""; arayuz(); $("yeniAd").focus();
+});
+
+/* Olaylar: Excel */
+$("dosya").addEventListener("change", e => { dosyaOku(e.target.files[0]); e.target.value = ""; });
+const side = $("side");
+["dragenter", "dragover"].forEach(t => side.addEventListener(t, e => { if ([...(e.dataTransfer?.types || [])].includes("Files")) { e.preventDefault(); side.classList.add("over"); } }));
+side.addEventListener("dragleave", e => { if (!side.contains(e.relatedTarget)) side.classList.remove("over"); });
+side.addEventListener("drop", e => { e.preventDefault(); side.classList.remove("over"); dosyaOku(e.dataTransfer.files[0]); });
+
 $("ornekIndir").addEventListener("click", async () => {
   try {
-    const X = await xlsx();
-    const mailli = S.tur === "esli" && S.giz === "gizli";
+    const X = await xlsx(), m = mailli();
     const ornek = [["Ayşe Yılmaz", "ayse@firma.com"], ["Mehmet Kaya", "mehmet@firma.com"], ["Zeynep Demir", "zeynep@firma.com"], ["Can Öztürk", "can@firma.com"], ["Elif Şahin", "elif@firma.com"]];
-    const aoa = mailli ? [["Ad Soyad", "E-posta"], ...ornek] : [["Ad Soyad"], ...ornek.map(r => [r[0]])];
+    const aoa = m ? [["Ad Soyad", "E-posta"], ...ornek] : [["Ad Soyad"], ...ornek.map(r => [r[0]])];
     const ws = X.utils.aoa_to_sheet(aoa); ws["!cols"] = [{ wch: 26 }, { wch: 30 }];
     const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Katılımcılar");
-    X.writeFile(wb, mailli ? "cekilis-ornek-liste-eposta.xlsx" : "cekilis-ornek-liste.xlsx");
+    X.writeFile(wb, m ? "cekilis-ornek-liste-eposta.xlsx" : "cekilis-ornek-liste.xlsx");
   } catch { $("cekMsg").textContent = "Örnek dosya hazırlanamadı. İnternet bağlantını kontrol edip tekrar dene."; }
 });
 
@@ -684,15 +758,14 @@ function tarihEtiket() { const d = new Date(), p = n => String(n).padStart(2, "0
 async function excelKaydet() {
   const X = await xlsx(), R = S.son, wb = X.utils.book_new(), d = new Date();
   let ws;
+  const mailVar = R.liste.some(k => k.eposta);
   if (R.tur === "esli") {
-    const mailVar = R.liste.some(k => k.eposta);
     const bas = ["No", "Hediye alacak kişi", ...(mailVar ? ["E-postası"] : []), "Hediye alacağı kişi", ...(R.gizli ? ["Mail durumu"] : [])];
     const satir = R.liste.map((k, i) => [i + 1, k.ad, ...(mailVar ? [k.eposta] : []), k.alici, ...(R.gizli ? [k.durum || "Gönderilmedi"] : [])]);
     ws = X.utils.aoa_to_sheet([bas, ...satir]);
     ws["!cols"] = [{ wch: 5 }, { wch: 26 }, ...(mailVar ? [{ wch: 30 }] : []), { wch: 26 }, ...(R.gizli ? [{ wch: 16 }] : [])];
     X.utils.book_append_sheet(wb, ws, "Eşleşmeler");
   } else {
-    const mailVar = R.liste.some(k => k.eposta);
     const satir = [...R.asil.map((k, i) => ["Asil", i + 1, k.ad, ...(mailVar ? [k.eposta] : [])]), ...R.yedek.map((k, i) => ["Yedek", i + 1, k.ad, ...(mailVar ? [k.eposta] : [])])];
     ws = X.utils.aoa_to_sheet([["Sonuç", "Sıra", "Ad Soyad", ...(mailVar ? ["E-posta"] : [])], ...satir]);
     ws["!cols"] = [{ wch: 8 }, { wch: 6 }, { wch: 28 }, { wch: 30 }];
@@ -705,7 +778,7 @@ async function excelKaydet() {
     ["Katılımcı sayısı", R.liste.length],
     ...(R.tur === "tekli" ? [["Asil", R.asil.length], ["Yedek", R.yedek.length]] : []),
     ...(R.firma ? [["Firma", R.firma]] : []),
-    [], ["Bu dosya Vandivansi Media Yılbaşı Çekilişi aracıyla oluşturuldu."]
+    [], ["Bu dosya Vandivansi Media Online Çekiliş aracıyla oluşturuldu."]
   ]);
   bilgi["!cols"] = [{ wch: 18 }, { wch: 44 }];
   X.utils.book_append_sheet(wb, bilgi, "Bilgi");
@@ -746,9 +819,9 @@ function sonucGoster(R, ek) {
       <div class="r-actions">${dlBtn}${yeni}</div>`;
   } else {
     h = `<h2>Çekiliş tamamlandı!</h2>
-      <p class="rlead">${R.liste.length} kişi eşleşti. Tüm eşleşmeler Excel dosyası olarak bilgisayarına indi. Kime hediye alacağını herkese sen söyleyebilirsin.</p>
-      <div class="r-actions">${dlBtn}<button type="button" class="btn btn-line" data-act="goster" aria-expanded="false" aria-controls="ciftler">Eşleşmeleri ekranda göster</button>${yeni}</div>
-      <ul class="pairs" id="ciftler" hidden>${R.liste.map(k => `<li class="pair"><span><small>Hediye alacak</small>${esc(k.ad)}</span>${OK}<span><small>Hediye alınacak</small>${esc(k.alici)}</span></li>`).join("")}</ul>`;
+      <p class="rlead">${R.liste.length} kişi eşleşti. Herkes adını bulsun: soldaki kişi, sağdaki kişiye hediye alacak. Kayıt Excel olarak da bilgisayarına indi.</p>
+      <ul class="pairs big-pairs" id="ciftler">${R.liste.map((k, i) => `<li class="pair pop" style="animation-delay:${Math.min(i, 30) * 60}ms"><span><small>Hediye alacak</small>${esc(k.ad)}</span>${OK}<span><small>Hediye alınacak</small>${esc(k.alici)}</span></li>`).join("")}</ul>
+      <div class="r-actions">${dlBtn}${yeni}</div>`;
   }
   el.innerHTML = h; el.hidden = false;
   el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
@@ -757,8 +830,7 @@ function sonucGoster(R, ek) {
 $("sonuc").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   if (b.dataset.act === "excel") excelKaydet().catch(() => alert("Excel dosyası hazırlanamadı. Tekrar dene."));
-  if (b.dataset.act === "goster") { const u = $("ciftler"), a = u.hidden; u.hidden = !a; b.setAttribute("aria-expanded", String(a)); b.textContent = a ? "Eşleşmeleri gizle" : "Eşleşmeleri ekranda göster"; }
-  if (b.dataset.act === "yeni") { $("sonuc").hidden = true; S.son = null; scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); }
+  if (b.dataset.act === "yeni") { $("sonuc").hidden = true; S.son = null; $("cekMsg").textContent = ""; scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); }
 });
 
 /* Büyük düğme */
@@ -768,13 +840,14 @@ $("cek").addEventListener("click", async () => {
   const k = arayuz(), msg = $("cekMsg"), btn = $("cek");
   msg.className = "stage-msg";
   if (k.bos || k.err.length) {
-    msg.textContent = k.bos ? "Önce katılımcı listesini yükle." : "Listede düzeltilmesi gereken bir şey var, yukarıdaki kırmızı notlara bak.";
+    msg.textContent = k.bos ? "Önce sağdaki listeye isim ekle ya da Excel yükle." : "Listede düzeltilmesi gereken bir şey var, kırmızı notlara bak.";
     msg.classList.add("err");
     btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
-    (k.bos ? $("drop") : $("mesajlar")).scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+    if (k.bos) $("yeniAd").focus({ preventScroll: matchMedia("(min-width: 901px)").matches });
+    else $("mesajlar").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "nearest" });
     return;
   }
-  const gizli = S.tur === "esli" && S.giz === "gizli";
+  const gizli = mailli();
   if (gizli && !$("kod").value.trim()) { msg.textContent = "Gizli çekiliş için erişim kodunu yaz."; msg.classList.add("err"); $("kod").focus(); return; }
 
   S.busy = true; btn.disabled = true; btn.classList.add("go"); msg.textContent = "";
@@ -796,7 +869,9 @@ $("cek").addEventListener("click", async () => {
         btn.disabled = false; btn.classList.remove("go"); S.busy = false;
         return;
       }
-      ek = `Mailler gönderilemedi: ${err.message} Eşleşmeler Excel kaydında, kişilere kendin bildirebilirsin.`; R.liste.forEach(x => x.durum = "Gönderilemedi"); }
+      ek = `Mailler gönderilemedi: ${err.message} Eşleşmeler Excel kaydında, kişilere kendin bildirebilirsin.`;
+      R.liste.forEach(x => x.durum = "Gönderilemedi");
+    }
     msg.textContent = "";
   }
   fx.kutla();
