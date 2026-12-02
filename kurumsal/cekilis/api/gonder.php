@@ -176,7 +176,8 @@ if (!is_array($veri)) {
 }
 
 // Erişim kodu
-$kod = is_string($veri['kod'] ?? null) ? mb_substr($veri['kod'], 0, 64) : '';
+// Büyük/küçük harf ve baştaki/sondaki boşluk önemsiz (kodlar küçük harfle saklanır)
+$kod = is_string($veri['kod'] ?? null) ? mb_strtolower(trim(mb_substr($veri['kod'], 0, 64)), 'UTF-8') : '';
 $kodDogru = false;
 foreach ($ayar['kodlar'] as $hash) {
     if (is_string($hash) && password_verify($kod, $hash)) {
