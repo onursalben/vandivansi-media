@@ -42,10 +42,87 @@ function baslik(string $s): string
     return '=?UTF-8?B?' . base64_encode($s) . '?=';
 }
 
+/**
+ * Basit SMTP istemcisi (STARTTLS + AUTH LOGIN). Hetzner 25. portu kapalı tuttuğu için
+ * mailler bir gönderim servisi (ör. Brevo, 587) üzerinden gider.
+ */
+final class Smtp
+{
+    /** @var resource */
+    private $s;
+
+    public function __construct(private array $c)
+    {
+        $s = @stream_socket_client("tcp://{$c['host']}:" . (int) ($c['port'] ?? 587), $no, $msg, 15);
+        if (!$s) {
+            throw new RuntimeException('SMTP bağlantısı kurulamadı');
+        }
+        stream_set_timeout($s, 20);
+        $this->s = $s;
+        $this->bekle(220);
+        $this->komut('EHLO ' . ($c['ehlo'] ?? 'localhost'), 250);
+        $this->komut('STARTTLS', 220);
+        if (!stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
+            throw new RuntimeException('TLS açılamadı');
+        }
+        $this->komut('EHLO ' . ($c['ehlo'] ?? 'localhost'), 250);
+        $this->komut('AUTH LOGIN', 334);
+        $this->komut(base64_encode((string) $c['kullanici']), 334);
+        $this->komut(base64_encode((string) $c['sifre']), 235);
+    }
+
+    private function bekle(int $kod): void
+    {
+        $son = '';
+        while (($satir = fgets($this->s, 1024)) !== false) {
+            $son = $satir;
+            if (strlen($satir) < 4 || $satir[3] !== '-') {
+                break;
+            }
+        }
+        if ((int) substr($son, 0, 3) !== $kod) {
+            throw new RuntimeException('SMTP hata: ' . trim($son));
+        }
+    }
+
+    private function komut(string $k, int $kod): void
+    {
+        fwrite($this->s, $k . "\r\n");
+        $this->bekle($kod);
+    }
+
+    public function gonder(string $from, string $to, string $ham): bool
+    {
+        try {
+            $this->komut("MAIL FROM:<$from>", 250);
+            $this->komut("RCPT TO:<$to>", 250);
+            $this->komut('DATA', 354);
+            // Nokta ile başlayan satırları çiftle (SMTP kuralı)
+            $ham = preg_replace('/^\./m', '..', $ham) ?? $ham;
+            fwrite($this->s, $ham . "\r\n.\r\n");
+            $this->bekle(250);
+            return true;
+        } catch (RuntimeException) {
+            @fwrite($this->s, "RSET\r\n");
+            @fgets($this->s, 1024);
+            return false;
+        }
+    }
+
+    public function __destruct()
+    {
+        if (is_resource($this->s)) {
+            @fwrite($this->s, "QUIT\r\n");
+            @fclose($this->s);
+        }
+    }
+}
+
 $ayarDosya = __DIR__ . '/ayar.php';
 $ayar = is_file($ayarDosya) ? require $ayarDosya : null;
+$smtpVar = is_array($ayar) && !empty($ayar['smtp']['host']) && !empty($ayar['smtp']['kullanici']) && !empty($ayar['smtp']['sifre']);
 $hazir = is_array($ayar)
-    && function_exists('mail')
+    && ($smtpVar || function_exists('mail'))
     && !empty($ayar['gonderen'])
     && filter_var($ayar['gonderen'], FILTER_VALIDATE_EMAIL)
     && !empty($ayar['kodlar']) && is_array($ayar['kodlar']);
@@ -200,10 +277,20 @@ function mailMetin(array $k, string $cekilisAdi, string $not): string
 {
     return "Merhaba {$k['ad']},\n\n$cekilisAdi yapıldı ve hediye alacağın kişi belli oldu:\n\n    {$k['alici']}\n\n"
         . ($not !== '' ? "Not: $not\n\n" : '')
-        . "Bu bir sır. Sana kimin hediye alacağını sen de bilmiyorsun, sürprizi bozmamak için kimseye söyleme.\n\nMutlu yıllar!\n\nVandivansi Media";
+        . "Bu bir sır. Sana kimin hediye alacağını sen de bilmiyorsun, sürprizi bozmamak için kimseye söyleme.\n\nİyi eğlenceler!\n\nVandivansi Media";
 }
 
 $konu = baslik("🎁 $cekilisAdi: hediye alacağın kişi belli oldu");
+$alanAdi = substr((string) strrchr($gonderen, '@'), 1) ?: 'localhost';
+$smtp = null;
+if ($smtpVar) {
+    try {
+        $smtp = new Smtp($ayar['smtp'] + ['ehlo' => $alanAdi]);
+    } catch (RuntimeException $e) {
+        error_log('cekilis smtp: ' . $e->getMessage());
+        cevap(502, ['hata' => 'Mail sunucusuna bağlanılamadı. Biraz sonra tekrar deneyin.']);
+    }
+}
 $sonuc = [];
 foreach ($kisiler as $k) {
     $sinirci = 'vm-' . bin2hex(random_bytes(12));
@@ -221,7 +308,18 @@ foreach ($kisiler as $k) {
         'Reply-To' => $gonderen,
         'Auto-Submitted' => 'auto-generated',
     ];
-    $ok = mail($k['eposta'], $konu, $govde, $basliklar, '-f' . $gonderen);
+    if ($smtp) {
+        $ham = 'Date: ' . date(DATE_RFC2822) . "\r\n"
+            . 'Message-ID: <' . bin2hex(random_bytes(16)) . "@$alanAdi>\r\n"
+            . "To: <{$k['eposta']}>\r\n"
+            . "Subject: $konu\r\n";
+        foreach ($basliklar as $ad => $deger) {
+            $ham .= "$ad: $deger\r\n";
+        }
+        $ok = $smtp->gonder($gonderen, $k['eposta'], $ham . "\r\n" . $govde);
+    } else {
+        $ok = mail($k['eposta'], $konu, $govde, $basliklar, '-f' . $gonderen);
+    }
     $sonuc[] = ['eposta' => $k['eposta'], 'ok' => (bool) $ok];
 }
 
