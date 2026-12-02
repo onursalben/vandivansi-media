@@ -117,7 +117,7 @@ button { cursor: pointer; }
 .num-l { font-weight: 700; font-size: 15px; }
 .nunit { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 
-.extra { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--line); }
+.extra { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--line); }
 .extra label { display: grid; gap: 4px; min-width: 0; font-weight: 700; font-size: 14px; }
 .extra label em { font-style: normal; font-weight: 600; color: var(--ink-2); font-size: 12px; }
 .inp { width: 100%; min-width: 0; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; font-size: 16px; }
@@ -352,7 +352,6 @@ details.xlhelp summary { cursor: pointer; font-weight: 700; font-size: 14px; col
     <!-- Gizli çekiliş bilgileri -->
     <div class="extra" id="ayar-gizli" hidden>
       <label>Firma adı <em>(mailde görünür)</em><input class="inp" type="text" id="firma" maxlength="60" autocomplete="organization" placeholder="Örnek: Yıldız Lojistik"></label>
-      <label>Erişim kodu <em>(size verdiğimiz kod)</em><input class="inp" type="password" id="kod" maxlength="64" autocomplete="off"></label>
       <label>Mailde yazacak not <em>(isteğe bağlı)</em><input class="inp" type="text" id="not" maxlength="200" placeholder="Örnek: Hediye bütçesi 500 ₺, hediyeleri cuma ofiste açıyoruz."></label>
     </div>
   </section>
@@ -892,7 +891,7 @@ async function excelKaydet() {
 async function mailGonder(R) {
   const res = await fetch(API, {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ kod: $("kod").value.trim(), firma: R.firma, not: $("not").value.trim().slice(0, 200), eslesmeler: R.liste.map(k => ({ ad: k.ad, eposta: k.eposta, alici: k.alici })) })
+    body: JSON.stringify({ firma: R.firma, not: $("not").value.trim().slice(0, 200), eslesmeler: R.liste.map(k => ({ ad: k.ad, eposta: k.eposta, alici: k.alici })) })
   });
   let j = {}; try { j = await res.json(); } catch {}
   if (!res.ok) { const e = new Error(j.hata || "Mail sunucusu cevap vermedi."); e.status = res.status; throw e; }
@@ -951,7 +950,6 @@ $("cek").addEventListener("click", async () => {
     return;
   }
   const gizli = mailli();
-  if (gizli && !$("kod").value.trim()) { msg.textContent = "Gizli çekiliş için erişim kodunu yaz."; msg.classList.add("err"); $("kod").focus(); return; }
 
   S.busy = true; btn.disabled = true; btn.classList.add("go"); msg.textContent = "";
   const L = S.list.filter(x => x.ad), tk = $("ticker");

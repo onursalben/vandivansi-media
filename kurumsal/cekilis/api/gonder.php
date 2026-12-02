@@ -124,8 +124,9 @@ $smtpVar = is_array($ayar) && !empty($ayar['smtp']['host']) && !empty($ayar['smt
 $hazir = is_array($ayar)
     && ($smtpVar || function_exists('mail'))
     && !empty($ayar['gonderen'])
-    && filter_var($ayar['gonderen'], FILTER_VALIDATE_EMAIL)
-    && !empty($ayar['kodlar']) && is_array($ayar['kodlar']);
+    && filter_var($ayar['gonderen'], FILTER_VALIDATE_EMAIL);
+// Erişim kodu isteğe bağlı: ayar.php'de 'kodlar' boşsa kod sorulmaz
+$kodGerekli = is_array($ayar) && !empty($ayar['kodlar']) && is_array($ayar['kodlar']);
 
 $yontem = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($yontem === 'GET') {
@@ -175,18 +176,20 @@ if (!is_array($veri)) {
     cevap(400, ['hata' => 'Geçersiz veri.']);
 }
 
-// Erişim kodu
+// Erişim kodu (sadece ayar.php'de kod tanımlıysa)
 // Büyük/küçük harf ve baştaki/sondaki boşluk önemsiz (kodlar küçük harfle saklanır)
-$kod = is_string($veri['kod'] ?? null) ? mb_strtolower(trim(mb_substr($veri['kod'], 0, 64)), 'UTF-8') : '';
-$kodDogru = false;
-foreach ($ayar['kodlar'] as $hash) {
-    if (is_string($hash) && password_verify($kod, $hash)) {
-        $kodDogru = true;
-        break;
+if ($kodGerekli) {
+    $kod = is_string($veri['kod'] ?? null) ? mb_strtolower(trim(mb_substr($veri['kod'], 0, 64)), 'UTF-8') : '';
+    $kodDogru = false;
+    foreach ($ayar['kodlar'] as $hash) {
+        if (is_string($hash) && password_verify($kod, $hash)) {
+            $kodDogru = true;
+            break;
+        }
     }
-}
-if (!$kodDogru) {
-    cevap(401, ['hata' => 'Erişim kodu hatalı. Kodu Vandivansi Media\'dan alabilirsiniz.']);
+    if (!$kodDogru) {
+        cevap(401, ['hata' => 'Erişim kodu hatalı. Kodu Vandivansi Media\'dan alabilirsiniz.']);
+    }
 }
 
 // Eşleşmeleri doğrula
@@ -229,6 +232,17 @@ foreach ($kisiler as $k) {
         cevap(400, ['hata' => 'Eşleşmeler tutarsız. Sayfayı yenileyip tekrar deneyin.']);
     }
 }
+
+// Günlük toplam mail sınırı (kod olmadığında kötüye kullanıma karşı alan adını korur)
+$gunlukSinir = (int) ($ayar['gunluk_mail'] ?? 1000);
+$gunDosya = $sayacKlasor . '/vm-cekilis-gun-' . hash('sha256', __DIR__) . '.json';
+$gun = is_file($gunDosya) ? (json_decode((string) file_get_contents($gunDosya), true) ?: []) : [];
+$bugun = date('Y-m-d');
+$bugunSayi = (int) (($gun['tarih'] ?? '') === $bugun ? ($gun['sayi'] ?? 0) : 0);
+if ($bugunSayi + count($kisiler) > $gunlukSinir) {
+    cevap(429, ['hata' => 'Bugünkü mail gönderim sınırına ulaşıldı. Lütfen yarın tekrar deneyin ya da açık çekiliş yapın.']);
+}
+file_put_contents($gunDosya, json_encode(['tarih' => $bugun, 'sayi' => $bugunSayi + count($kisiler)]), LOCK_EX);
 
 // Mail şablonu
 $gonderen = $ayar['gonderen'];
