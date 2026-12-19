@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEMORIA Test Kullanıcısı Ol | Vandivansi Media</title>
+<meta name="description" content="Android telefonun varsa MEMORIA uygulamasının kapalı testine katıl. Gmail adresini bırak, Google Play'den ilk sen dene.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1E3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="MEMORIA'yı ilk sen dene">
+<meta property="og:description" content="Android telefonun varsa kapalı teste katıl, uygulama Google Play'e çıkmadan dene.">
+<meta property="og:image" content="https://vandivansimedia.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E1E3A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23C8A25A%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2228%22%20fill%3D%22%23C8A25A%22%3EV%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+:root {
+  --navy: #0E1E3A; --navy-2: #172B4F; --paper: #F7F5F0; --white: #FFFFFF;
+  --gold: #C8A25A; --gold-soft: #EADFC6; --ink: #4A5468; --line: #E3DFD5;
+  --green: #2E8B62; --red: #B3261E;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--navy); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.hero { background: var(--navy); color: var(--paper); padding-bottom: 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.mark { width: 36px; height: 36px; border: 1.5px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 16px; }
+.word b { display: block; font-weight: 600; letter-spacing: 0.16em; font-size: 14px; line-height: 1.1; }
+.word small { display: block; font-size: 9px; letter-spacing: 0.5em; color: var(--gold); margin-top: 3px; }
+.pill { display: inline-block; font-size: 13px; color: var(--gold); border: 1px solid rgba(200,162,90,0.5); border-radius: 999px; padding: 4px 12px; margin-top: 12px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 10vw, 56px); line-height: 1.05; margin-top: 16px; }
+h1 em { font-style: normal; color: var(--gold); }
+.lead { margin-top: 14px; font-size: 17px; color: rgba(247,245,240,0.85); }
+
+.steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; background: var(--navy-2); border-radius: 14px; padding: 14px; font-size: 15px; }
+.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 600; }
+.steps b { color: var(--paper); }
+.steps span { color: rgba(247,245,240,0.75); }
+
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; margin-top: -20px; box-shadow: 0 10px 30px rgba(14,30,58,0.08); }
+.card h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
+.card > p { color: var(--ink); margin-top: 6px; font-size: 15px; }
+form { display: grid; gap: 16px; margin-top: 20px; }
+label.f { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+label.f em { font-style: normal; font-weight: 400; color: var(--ink); font-size: 13px; }
+input[type=text], input[type=email] { width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--navy); }
+input[type=text]:focus, input[type=email]:focus { border-color: var(--gold); outline: none; background: var(--white); }
+.hint { font-size: 13px; color: var(--ink); font-weight: 400; }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--ink); }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--navy); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+button { font: inherit; font-weight: 600; font-size: 17px; border: 0; border-radius: 12px; padding: 16px; background: var(--navy); color: var(--paper); cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.msg { font-size: 15px; padding: 12px 14px; border-radius: 12px; }
+.msg.err { background: #FCEEEC; color: var(--red); }
+
+.done { text-align: center; padding-block: 8px; }
+.done .ok { width: 64px; height: 64px; border-radius: 50%; background: #E6F3EC; color: var(--green); display: grid; place-items: center; margin: 0 auto 14px; }
+.done h2 { font-size: 32px; }
+.done p { color: var(--ink); margin-top: 8px; }
+.done .next { text-align: left; background: var(--paper); border-radius: 14px; padding: 16px; margin-top: 18px; font-size: 15px; }
+.done .next b { display: block; margin-bottom: 6px; }
+
+.faq { margin-block: 32px 24px; }
+.faq h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin-bottom: 8px; }
+.faq details { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 10px; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq p { color: var(--ink); margin-top: 8px; font-size: 15px; }
+footer { padding-block: 24px 40px; font-size: 13px; color: var(--ink); text-align: center; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="../" aria-label="Vandivansi Media ana sayfa">
+        <span class="mark">V</span>
+        <span class="word"><b>VANDİVANSİ</b><small>MEDIA</small></span>
+      </a>
+    </div>
+    <span class="pill">Kapalı test · Sadece Android</span>
+    <h1>MEMORIA'yı <em>ilk sen</em> dene</h1>
+    <p class="lead">Eski fotoğraflarını 1950-60'ların havasında, nostaljik bir albümde saklayan bir Android uygulaması geliştirdim. Google Play'e çıkmadan önce birkaç gönüllüye ihtiyacım var.</p>
+    <ol class="steps">
+      <li><div><b>Gmail adresini bırak</b><br><span>Google Play'de kullandığın hesap olmalı.</span></div></li>
+      <li><div><b>Davet linkini al</b><br><span>Seni test listesine ekleyip link gönderiyorum.</span></div></li>
+      <li><div><b>Google Play'den indir, 14 gün silme</b><br><span>Ara sıra açman yeterli. Google en az 14 gün istiyor.</span></div></li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="kayit">
+    <div id="formAlan">
+      <h2>Test kullanıcısı ol</h2>
+      <p>1 dakika sürer. Ücret yok, reklam izleme zorunluluğu yok.</p>
+      <form id="form" novalidate>
+        <label class="f">Adın
+          <input type="text" name="ad" autocomplete="name" maxlength="60" placeholder="Örnek: Ayşe">
+        </label>
+        <label class="f">Gmail adresin <em>(zorunlu)</em>
+          <input type="email" name="gmail" required autocomplete="email" inputmode="email" maxlength="120" placeholder="ornek@gmail.com">
+          <span class="hint">Telefonunda Google Play'e girdiğin hesap. Farklı bir hesap yazarsan uygulama sana görünmez.</span>
+        </label>
+        <label class="f">Telefonunun markası <em>(isteğe bağlı)</em>
+          <input type="text" name="telefon" maxlength="60" placeholder="Örnek: Samsung A54">
+        </label>
+        <label class="f">Instagram kullanıcı adın <em>(isteğe bağlı)</em>
+          <input type="text" name="instagram" maxlength="40" placeholder="@kullaniciadi" autocapitalize="off">
+          <span class="hint">Link'i DM'den de gönderebilmem için.</span>
+        </label>
+        <label class="hp" aria-hidden="true">Web sitesi <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" name="android" required>
+          <span>Android telefonum var ve uygulamayı <b>en az 14 gün</b> telefonumda tutacağım.</span></label>
+        <label class="check"><input type="checkbox" name="onay" required>
+          <span>Gmail adresimin sadece bu test için kullanılmasını ve Google Play test listesine eklenmesini kabul ediyorum. Test bitince silinir.</span></label>
+        <p class="msg err" id="hata" hidden role="alert"></p>
+        <button type="submit" id="gonder">Kaydımı gönder</button>
+      </form>
+    </div>
+
+    <div class="done" id="tamam" hidden>
+      <div class="ok" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 style="font-family:var(--serif);font-weight:400">Teşekkürler!</h2>
+      <p id="tamamYazi">Kaydın alındı.</p>
+      <div class="next">
+        <b>Şimdi ne olacak?</b>
+        Seni Google Play test listesine ekleyip davet linkini Instagram'dan ya da mailden göndereceğim. Linke tıklayınca <b>"Test kullanıcısı ol"</b> düğmesine bas, sonra Google Play'den MEMORIA'yı indir.
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Merak edilenler</h2>
+    <details><summary>Ücretli mi?</summary><p>Hayır. Test tamamen ücretsiz, hiçbir şey satın alman gerekmiyor.</p></details>
+    <details><summary>Neden Gmail adresim gerekiyor?</summary><p>Google Play kapalı testlerde uygulamayı sadece listeye eklenen Google hesaplarına gösteriyor. Adresin sadece bu listeye eklenir, başka hiçbir yerde kullanılmaz.</p></details>
+    <details><summary>Fotoğraflarım bir yere gidiyor mu?</summary><p>Hayır. MEMORIA'nın sunucusu yok; fotoğrafların sadece kendi telefonunda kalır.</p></details>
+    <details><summary>iPhone'um var, katılabilir miyim?</summary><p>Maalesef şimdilik hayır. MEMORIA sadece Android için.</p></details>
+    <details><summary>14 gün boyunca ne yapmam gerekiyor?</summary><p>Uygulamayı silmemen ve arada bir açıp bakman yeterli. Hata görürsen ya da önerin olursa Instagram'dan yazarsan çok sevinirim.</p></details>
+  </section>
+</main>
+
+<footer>Vandivansi Media · <a href="../">vandivansimedia.com</a></footer>
+
+<script>
+const form = document.getElementById("form");
+const hata = document.getElementById("hata");
+const btn = document.getElementById("gonder");
+function goster(m) { hata.textContent = m; hata.hidden = false; hata.scrollIntoView({ block: "center", behavior: "smooth" }); }
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  hata.hidden = true;
+  const d = Object.fromEntries(new FormData(form));
+  d.android = form.android.checked; d.onay = form.onay.checked;
+  const mail = (d.gmail || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return goster("Lütfen geçerli bir Gmail adresi yaz.");
+  if (!d.android) return goster("Android telefonun olduğunu ve 14 gün tutacağını onaylaman gerekiyor.");
+  if (!d.onay) return goster("Devam etmek için izin kutusunu işaretlemen gerekiyor.");
+  btn.disabled = true; btn.textContent = "Gönderiliyor…";
+  try {
+    const r = await fetch("api/kayit.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error(j.hata || "Bir sorun oldu, biraz sonra tekrar dener misin?");
+    document.getElementById("formAlan").hidden = true;
+    document.getElementById("tamam").hidden = false;
+    document.getElementById("tamamYazi").textContent = j.zatenVar
+      ? "Bu Gmail adresi zaten kayıtlı, merak etme. Listedesin."
+      : "Kaydın alındı. Sen " + j.sira + ". gönüllüsün!";
+    document.getElementById("kayit").scrollIntoView({ block: "start", behavior: "smooth" });
+  } catch (err) {
+    goster(err.message);
+    btn.disabled = false; btn.textContent = "Kaydımı gönder";
+  }
+});
+</script>
+</body>
+</html>
