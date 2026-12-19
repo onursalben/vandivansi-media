@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /onizleme/
 Disallow: /kurumsal/cekilis/api/
-Disallow: /test/
+Disallow: /forum/
 
 Sitemap: https://vandivansimedia.com/sitemap.xml

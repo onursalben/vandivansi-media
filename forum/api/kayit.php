@@ -122,7 +122,7 @@ $sayi++;
 $konu = '=?UTF-8?B?' . base64_encode("MEMORIA test: yeni gönüllü #$sayi") . '?=';
 $govde = "Yeni kapalı test gönüllüsü (toplam $sayi kişi, hedef 12):\n\n"
     . "Ad: " . ($ad ?: '-') . "\nGmail: $gmail\nTelefon: " . ($telefon ?: '-') . "\nInstagram: " . ($instagram ? '@' . $instagram : '-') . "\n\n"
-    . "Tüm liste: vandivansimedia.com/test/yonetim.php (gizli bağlantıyla)\n";
+    . "Tüm liste: vandivansimedia.com/forum/yonetim.php (gizli bağlantıyla)\n";
 @mail(BILDIRIM, $konu, $govde, [
     'From' => '=?UTF-8?B?' . base64_encode('Vandivansi Media') . '?= <' . GONDEREN . '>',
     'Content-Type' => 'text/plain; charset=UTF-8',
