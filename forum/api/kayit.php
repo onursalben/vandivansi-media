@@ -77,6 +77,10 @@ $telefon = temiz($veri['telefon'] ?? '', 60);
 $instagram = ltrim(temiz($veri['instagram'] ?? '', 40), '@');
 $instagram = preg_replace('/[^A-Za-z0-9._]/', '', $instagram) ?? '';
 
+if ($instagram === '') {
+    cevap(400, ['ok' => false, 'hata' => 'Hediye kodunu gönderebilmem için Instagram kullanıcı adını yaz.']);
+}
+
 if (!is_dir(VERI_KLASOR) || !is_writable(VERI_KLASOR)) {
     error_log('memoria test: veri klasoru yazilamiyor');
     cevap(500, ['ok' => false, 'hata' => 'Şu an kaydedemiyoruz, biraz sonra tekrar dener misin?']);

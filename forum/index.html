@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="MEMORIA'yı ilk sen dene">
-<meta property="og:description" content="Android telefonun varsa kapalı teste katıl, uygulama Google Play'e çıkmadan dene.">
+<meta property="og:description" content="Android telefonun varsa kapalı teste katıl, uygulamayı herkesten önce dene. Teşekkür hediyesi: 6 ay ücretsiz MEMORIA Plus.">
 <meta property="og:image" content="https://vandivansimedia.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E1E3A%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23C8A25A%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2228%22%20fill%3D%22%23C8A25A%22%3EV%3C%2Ftext%3E%3C%2Fsvg%3E">
@@ -52,6 +52,10 @@ h1 em { font-style: normal; color: var(--gold); }
 .steps b { color: var(--paper); }
 .steps span { color: rgba(247,245,240,0.75); }
 
+.gift { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; margin-top: 22px; background: linear-gradient(135deg, rgba(200,162,90,0.22), rgba(200,162,90,0.08)); border: 1px solid rgba(200,162,90,0.55); border-radius: 16px; padding: 16px; }
+.gift .ikon { width: 48px; height: 48px; border-radius: 12px; background: var(--gold); color: var(--navy); display: grid; place-items: center; }
+.gift b { display: block; font-size: 17px; color: var(--paper); line-height: 1.3; }
+.gift span { display: block; font-size: 14px; color: rgba(247,245,240,0.8); margin-top: 2px; }
 .card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 24px 20px; margin-top: -20px; box-shadow: 0 10px 30px rgba(14,30,58,0.08); }
 .card h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; }
 .card > p { color: var(--ink); margin-top: 6px; font-size: 15px; }
@@ -96,10 +100,15 @@ footer { padding-block: 24px 40px; font-size: 13px; color: var(--ink); text-alig
     <span class="pill">Kapalı test · Sadece Android</span>
     <h1>MEMORIA'yı <em>ilk sen</em> dene</h1>
     <p class="lead">Eski fotoğraflarını 1950-60'ların havasında, nostaljik bir albümde saklayan bir Android uygulaması geliştirdim. Google Play'e çıkmadan önce birkaç gönüllüye ihtiyacım var.</p>
+    <div class="gift">
+      <div class="ikon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M2 8h20M12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/></svg></div>
+      <div><b>Teşekkür hediyesi: 6 ay ücretsiz MEMORIA Plus</b><span>Uygulama yayınlanınca hediye kodun Instagram DM'den gelecek.</span></div>
+    </div>
     <ol class="steps">
       <li><div><b>Gmail adresini bırak</b><br><span>Google Play'de kullandığın hesap olmalı.</span></div></li>
       <li><div><b>Davet linkini al</b><br><span>Seni test listesine ekleyip link gönderiyorum.</span></div></li>
       <li><div><b>Google Play'den indir, 14 gün silme</b><br><span>Ara sıra açman yeterli. Google en az 14 gün istiyor.</span></div></li>
+      <li><div><b>Hediyeni al</b><br><span>Uygulama yayınlanınca 6 aylık ücretsiz MEMORIA Plus kodun Instagram DM'den gelir.</span></div></li>
     </ol>
   </div>
 </header>
@@ -120,15 +129,15 @@ footer { padding-block: 24px 40px; font-size: 13px; color: var(--ink); text-alig
         <label class="f">Telefonunun markası <em>(isteğe bağlı)</em>
           <input type="text" name="telefon" maxlength="60" placeholder="Örnek: Samsung A54">
         </label>
-        <label class="f">Instagram kullanıcı adın <em>(isteğe bağlı)</em>
-          <input type="text" name="instagram" maxlength="40" placeholder="@kullaniciadi" autocapitalize="off">
-          <span class="hint">Link'i DM'den de gönderebilmem için.</span>
+        <label class="f">Instagram kullanıcı adın <em>(zorunlu)</em>
+          <input type="text" name="instagram" required maxlength="40" placeholder="@kullaniciadi" autocapitalize="off" autocorrect="off">
+          <span class="hint">6 aylık ücretsiz MEMORIA Plus kodun bu hesaba DM'den gelecek. Doğru yazdığından emin ol.</span>
         </label>
         <label class="hp" aria-hidden="true">Web sitesi <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
         <label class="check"><input type="checkbox" name="android" required>
           <span>Android telefonum var ve uygulamayı <b>en az 14 gün</b> telefonumda tutacağım.</span></label>
         <label class="check"><input type="checkbox" name="onay" required>
-          <span>Gmail adresimin sadece bu test için kullanılmasını ve Google Play test listesine eklenmesini kabul ediyorum. Test bitince silinir.</span></label>
+          <span>Gmail adresimin Google Play test listesine eklenmesini ve hediye kodu için Instagram'dan bana DM atılmasını kabul ediyorum. Bilgilerim başka bir amaçla kullanılmaz.</span></label>
         <p class="msg err" id="hata" hidden role="alert"></p>
         <button type="submit" id="gonder">Kaydımı gönder</button>
       </form>
@@ -140,7 +149,8 @@ footer { padding-block: 24px 40px; font-size: 13px; color: var(--ink); text-alig
       <p id="tamamYazi">Kaydın alındı.</p>
       <div class="next">
         <b>Şimdi ne olacak?</b>
-        Seni Google Play test listesine ekleyip davet linkini Instagram'dan ya da mailden göndereceğim. Linke tıklayınca <b>"Test kullanıcısı ol"</b> düğmesine bas, sonra Google Play'den MEMORIA'yı indir.
+        Seni Google Play test listesine ekleyip davet linkini Instagram'dan ya da mailden göndereceğim. Linke tıklayınca <b>"Test kullanıcısı ol"</b> düğmesine bas, sonra Google Play'den MEMORIA'yı indir.<br><br>
+        <b>Hediyen:</b> Uygulama yayınlanınca 6 aylık ücretsiz MEMORIA Plus kodun Instagram DM'den gelecek.
       </div>
     </div>
   </section>
@@ -148,6 +158,7 @@ footer { padding-block: 24px 40px; font-size: 13px; color: var(--ink); text-alig
   <section class="faq">
     <h2>Merak edilenler</h2>
     <details><summary>Ücretli mi?</summary><p>Hayır. Test tamamen ücretsiz, hiçbir şey satın alman gerekmiyor.</p></details>
+    <details><summary>Hediye nasıl gelecek?</summary><p>MEMORIA Google Play'de yayınlandığında, teste katılan herkese formda yazdığı Instagram hesabına DM'den 6 aylık ücretsiz MEMORIA Plus kodu göndereceğim. Kodu Google Play'de kullanınca Plus özellikleri 6 ay boyunca ücretsiz açılır.</p></details>
     <details><summary>Neden Gmail adresim gerekiyor?</summary><p>Google Play kapalı testlerde uygulamayı sadece listeye eklenen Google hesaplarına gösteriyor. Adresin sadece bu listeye eklenir, başka hiçbir yerde kullanılmaz.</p></details>
     <details><summary>Fotoğraflarım bir yere gidiyor mu?</summary><p>Hayır. MEMORIA'nın sunucusu yok; fotoğrafların sadece kendi telefonunda kalır.</p></details>
     <details><summary>iPhone'um var, katılabilir miyim?</summary><p>Maalesef şimdilik hayır. MEMORIA sadece Android için.</p></details>
@@ -169,6 +180,7 @@ form.addEventListener("submit", async e => {
   d.android = form.android.checked; d.onay = form.onay.checked;
   const mail = (d.gmail || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return goster("Lütfen geçerli bir Gmail adresi yaz.");
+  if (!(d.instagram || "").replace(/^@/, "").trim()) return goster("Hediye kodunu gönderebilmem için Instagram kullanıcı adını yaz.");
   if (!d.android) return goster("Android telefonun olduğunu ve 14 gün tutacağını onaylaman gerekiyor.");
   if (!d.onay) return goster("Devam etmek için izin kutusunu işaretlemen gerekiyor.");
   btn.disabled = true; btn.textContent = "Gönderiliyor…";
