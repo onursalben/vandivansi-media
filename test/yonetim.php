@@ -5,6 +5,7 @@
  * ?k=...&csv=1  → Play Console'a yüklenecek Gmail listesi (CSV)
  */
 declare(strict_types=1);
+date_default_timezone_set('Europe/Istanbul');
 
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');

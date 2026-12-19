@@ -5,6 +5,7 @@
  * Kayıtlar web klasörünün DIŞINDA durur; sadece yonetim.php (gizli anahtarla) okuyabilir.
  */
 declare(strict_types=1);
+date_default_timezone_set('Europe/Istanbul');
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
